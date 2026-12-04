@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "202302941810",
+    "project_id": "speakmate-be2ed",
+    "storage_bucket": "speakmate-be2ed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:202302941810:android:1e41e698fcfdcb4dcf70eb",
+        "android_client_info": {
+          "package_name": "com.example.speakmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrb5g6q8bKh4TsXpNnHxpNlOmIu36yTIc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
