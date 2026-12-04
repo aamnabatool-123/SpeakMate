@@ -2,25 +2,41 @@ package com.example.speakmate.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.speakmate.MainActivity;
+import com.example.speakmate.R;
 import com.example.speakmate.databinding.ActivityLoginBinding;
-import com.example.speakmate.util.Resource;
+import com.example.speakmate.databinding.DialogAuthFormBinding;
 import com.example.speakmate.viewmodel.AuthViewModel;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Login and Sign-Up Activity providing authentication interface using Material Design 3 and ViewBinding.
+ * ELSA-inspired Welcome & Authentication Activity featuring auto-sliding 3-column feature cards,
+ * 3-dot indicator, and dark navy glowing Material Design 3 UI wired with Firebase Auth.
  */
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
+
+    private BottomSheetDialog authDialog;
+    private DialogAuthFormBinding dialogBinding;
     private boolean isSignUpMode = false;
+
+    private final Handler autoScrollHandler = new Handler(Looper.getMainLooper());
+    private Runnable autoScrollRunnable;
+    private int currentCardIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,33 +46,106 @@ public class LoginActivity extends AppCompatActivity {
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
+        setupAutoSlidingCards();
         setupObservers();
         setupListeners();
     }
 
+    private void setupAutoSlidingCards() {
+        List<WelcomeCardAdapter.WelcomeCardItem> items = new ArrayList<>();
+        items.add(new WelcomeCardAdapter.WelcomeCardItem(
+                "FEATURE 01",
+                "AI Speaking Coach",
+                "Practice real English conversations anytime with instant AI guidance.",
+                "Grammar", "Fluency", "Feedback"
+        ));
+        items.add(new WelcomeCardAdapter.WelcomeCardItem(
+                "FEATURE 02",
+                "Real-time Scoring",
+                "Track your progress with instant accuracy, tense, and fluency scores.",
+                "Tense", "Articles", "Word Order"
+        ));
+        items.add(new WelcomeCardAdapter.WelcomeCardItem(
+                "FEATURE 03",
+                "Interactive Topics",
+                "Master daily routines, job interviews, and travel conversations.",
+                "Beginner", "Intermediate", "Advanced"
+        ));
+
+        WelcomeCardAdapter adapter = new WelcomeCardAdapter(items);
+        binding.viewPagerCards.setAdapter(adapter);
+
+        // Page change callback to update 3-dot indicator
+        binding.viewPagerCards.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                currentCardIndex = position;
+                updateDotIndicators(position);
+            }
+        });
+
+        // Continuous smooth auto-sliding runnable
+        autoScrollRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (adapter.getItemCount() > 0) {
+                    currentCardIndex = (currentCardIndex + 1) % adapter.getItemCount();
+                    binding.viewPagerCards.setCurrentItem(currentCardIndex, true);
+                    autoScrollHandler.postDelayed(this, 3500);
+                }
+            }
+        };
+        autoScrollHandler.postDelayed(autoScrollRunnable, 3500);
+    }
+
+    private void updateDotIndicators(int activePosition) {
+        binding.dot1.setBackgroundResource(activePosition == 0 ? R.drawable.dot_indicator_active : R.drawable.dot_indicator_inactive);
+        binding.dot2.setBackgroundResource(activePosition == 1 ? R.drawable.dot_indicator_active : R.drawable.dot_indicator_inactive);
+        binding.dot3.setBackgroundResource(activePosition == 2 ? R.drawable.dot_indicator_active : R.drawable.dot_indicator_inactive);
+
+        binding.dot1.getLayoutParams().width = activePosition == 0 ? dpToPx(24) : dpToPx(8);
+        binding.dot2.getLayoutParams().width = activePosition == 1 ? dpToPx(24) : dpToPx(8);
+        binding.dot3.getLayoutParams().width = activePosition == 2 ? dpToPx(24) : dpToPx(8);
+
+        binding.dot1.requestLayout();
+        binding.dot2.requestLayout();
+        binding.dot3.requestLayout();
+    }
+
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+
     private void setupObservers() {
-        // Observe current user session (redirect if already logged in)
+        // Observe current user session (redirect to main if already logged in)
         authViewModel.getCurrentUserLiveData().observe(this, firebaseUser -> {
             if (firebaseUser != null) {
+                if (authDialog != null && authDialog.isShowing()) {
+                    authDialog.dismiss();
+                }
                 navigateToMain();
             }
         });
 
-        // Observe auth operation state (Loading, Success, Error)
+        // Observe auth result state (Loading, Success, Error)
         authViewModel.getAuthResultLiveData().observe(this, resource -> {
             if (resource == null) return;
 
             switch (resource.status) {
                 case LOADING:
-                    showLoading(true);
+                    showAuthLoading(true);
                     break;
                 case SUCCESS:
-                    showLoading(false);
+                    showAuthLoading(false);
+                    if (authDialog != null && authDialog.isShowing()) {
+                        authDialog.dismiss();
+                    }
                     Toast.makeText(this, "Welcome " + (resource.data != null ? resource.data.getEmail() : ""), Toast.LENGTH_SHORT).show();
                     navigateToMain();
                     break;
                 case ERROR:
-                    showLoading(false);
+                    showAuthLoading(false);
                     String errorMsg = resource.message != null ? resource.message : "Authentication error.";
                     Toast.makeText(this, errorMsg, Toast.LENGTH_LONG).show();
                     break;
@@ -65,26 +154,39 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        binding.btnSubmit.setOnClickListener(v -> handleSubmit());
-        binding.btnToggleMode.setOnClickListener(v -> toggleAuthMode());
-        binding.btnSkipGuest.setOnClickListener(v -> navigateToMain());
+        binding.btnLogInOrSignUp.setOnClickListener(v -> showAuthBottomSheet());
+        binding.btnContinueGuest.setOnClickListener(v -> navigateToMain());
     }
 
-    private void handleSubmit() {
-        String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
-        String password = binding.etPassword.getText() != null ? binding.etPassword.getText().toString().trim() : "";
+    private void showAuthBottomSheet() {
+        if (authDialog == null) {
+            authDialog = new BottomSheetDialog(this, R.style.Theme_SpeakMate);
+            dialogBinding = DialogAuthFormBinding.inflate(getLayoutInflater());
+            authDialog.setContentView(dialogBinding.getRoot());
+
+            dialogBinding.btnSubmit.setOnClickListener(v -> handleAuthSubmit());
+            dialogBinding.btnToggleMode.setOnClickListener(v -> toggleAuthMode());
+        }
+        authDialog.show();
+    }
+
+    private void handleAuthSubmit() {
+        if (dialogBinding == null) return;
+
+        String email = dialogBinding.etEmail.getText() != null ? dialogBinding.etEmail.getText().toString().trim() : "";
+        String password = dialogBinding.etPassword.getText() != null ? dialogBinding.etPassword.getText().toString().trim() : "";
 
         if (email.isEmpty()) {
-            binding.tilEmail.setError("Email is required");
+            dialogBinding.tilEmail.setError("Email is required");
             return;
         }
-        binding.tilEmail.setError(null);
+        dialogBinding.tilEmail.setError(null);
 
         if (password.isEmpty() || password.length() < 6) {
-            binding.tilPassword.setError("Password must be at least 6 characters");
+            dialogBinding.tilPassword.setError("Password must be at least 6 characters");
             return;
         }
-        binding.tilPassword.setError(null);
+        dialogBinding.tilPassword.setError(null);
 
         if (isSignUpMode) {
             authViewModel.signUp(email, password);
@@ -94,28 +196,37 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void toggleAuthMode() {
+        if (dialogBinding == null) return;
+
         isSignUpMode = !isSignUpMode;
         if (isSignUpMode) {
-            binding.tvFormHeading.setText("Create Account");
-            binding.btnSubmit.setText("Sign Up");
-            binding.btnToggleMode.setText("Already have an account? Sign In");
+            dialogBinding.tvFormHeading.setText("Create Account");
+            dialogBinding.btnSubmit.setText("Sign Up");
+            dialogBinding.btnToggleMode.setText("Already have an account? Sign In");
         } else {
-            binding.tvFormHeading.setText("Sign In");
-            binding.btnSubmit.setText("Sign In");
-            binding.btnToggleMode.setText("Don't have an account? Sign Up");
+            dialogBinding.tvFormHeading.setText("Sign In to SpeakMate");
+            dialogBinding.btnSubmit.setText("Sign In");
+            dialogBinding.btnToggleMode.setText("Don't have an account? Sign Up");
         }
     }
 
-    private void showLoading(boolean isLoading) {
-        binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
-        binding.btnSubmit.setEnabled(!isLoading);
-        binding.btnToggleMode.setEnabled(!isLoading);
-        binding.btnSkipGuest.setEnabled(!isLoading);
+    private void showAuthLoading(boolean isLoading) {
+        if (dialogBinding != null) {
+            dialogBinding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            dialogBinding.btnSubmit.setEnabled(!isLoading);
+            dialogBinding.btnToggleMode.setEnabled(!isLoading);
+        }
     }
 
     private void navigateToMain() {
         Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        autoScrollHandler.removeCallbacks(autoScrollRunnable);
     }
 }
