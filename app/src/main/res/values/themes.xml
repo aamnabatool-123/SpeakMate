@@ -1,8 +1,29 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme with Dark Navy / Indigo Glowing palette -->
     <style name="Base.Theme.SpeakMate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Main Dark Background -->
+        <item name="android:windowBackground">@drawable/bg_dark_main_gradient</item>
+        <item name="android:statusBarColor">@color/bg_dark_navy</item>
+        <item name="android:navigationBarColor">@color/bg_dark_navy</item>
+
+        <!-- Brand Glowing Accents -->
+        <item name="colorPrimary">@color/indigo_glow</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <item name="colorPrimaryContainer">@color/pill_selected_bg</item>
+        <item name="colorOnPrimaryContainer">@color/cyan_glow</item>
+
+        <item name="colorSecondary">@color/cyan_glow</item>
+        <item name="colorOnSecondary">@color/bg_dark_navy</item>
+
+        <item name="colorTertiary">@color/purple_glow</item>
+
+        <!-- Surface & Cards -->
+        <item name="colorSurface">@color/bg_dark_surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/bg_dark_card_stroke</item>
+        <item name="colorOutlineVariant">@color/pill_unselected_stroke</item>
     </style>
 
     <style name="Theme.SpeakMate" parent="Base.Theme.SpeakMate" />

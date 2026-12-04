@@ -5,22 +5,22 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="?attr/colorSurface"
+    android:background="@drawable/bg_dark_main_gradient"
     tools:context=".MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp">
+        android:padding="@dimen/margin_medium">
 
-        <!-- Top Header Container -->
+        <!-- Top Header Navigation Bar -->
         <TextView
             android:id="@+id/tvAppTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="SpeakMate Practice"
+            android:text="SpeakMate AI Coach"
             android:textAppearance="?attr/textAppearanceTitleLarge"
-            android:textColor="?attr/colorPrimary"
+            android:textColor="@color/cyan_glow"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/btnSignOut"
             app:layout_constraintStart_toStartOf="parent"
@@ -30,9 +30,9 @@
             android:id="@+id/tvUserEmail"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Guest Mode"
+            android:text="Guest Practice Mode"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textColor="@color/text_secondary"
             app:layout_constraintEnd_toStartOf="@id/btnSignOut"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvAppTitle" />
@@ -43,20 +43,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Sign Out"
+            android:textColor="@color/indigo_bright"
             app:layout_constraintBottom_toBottomOf="@id/tvUserEmail"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvAppTitle" />
 
-        <!-- Practice Prompt Card -->
+        <!-- Glowing Prompt Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardPrompt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="1dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="?attr/colorOutlineVariant"
+            android:layout_marginTop="@dimen/margin_medium"
+            app:cardBackgroundColor="@color/bg_dark_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="4dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="@color/bg_dark_card_stroke"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvUserEmail">
@@ -65,50 +67,59 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="@dimen/margin_medium">
 
+                <!-- Topic Selected Pill Badge -->
                 <TextView
                     android:id="@+id/tvTopicTag"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_selected"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"
                     android:text="TOPIC: DAILY ROUTINE"
-                    android:textAppearance="?attr/textAppearanceLabelLarge"
-                    android:textColor="?attr/colorPrimary"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="@color/cyan_glow"
                     android:textStyle="bold" />
 
+                <!-- Prompt Question Text -->
                 <TextView
                     android:id="@+id/tvPromptText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="@dimen/margin_small"
                     android:text="Describe your typical morning routine and what you usually do after waking up."
                     android:textAppearance="?attr/textAppearanceBodyLarge"
-                    android:textColor="?attr/colorOnSurface" />
+                    android:textColor="@color/text_primary" />
 
+                <!-- Cycle Prompt Pill Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNextPrompt"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:layout_marginTop="12dp"
-                    android:text="New Prompt"
-                    app:cornerRadius="10dp" />
+                    android:layout_marginTop="@dimen/margin_small"
+                    android:text="Next Prompt ↻"
+                    android:textColor="@color/indigo_bright"
+                    app:strokeColor="@color/indigo_bright"
+                    app:cornerRadius="@dimen/pill_corner_radius" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- User Speech Input Card -->
+        <!-- Speech Input Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="1dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="?attr/colorOutlineVariant"
+            android:layout_marginTop="@dimen/margin_medium"
+            app:cardBackgroundColor="@color/bg_dark_card"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="4dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="@color/bg_dark_card_stroke"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardPrompt">
@@ -117,14 +128,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="@dimen/margin_medium">
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilUserSpeech"
                     style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Type or transcribe your spoken answer here...">
+                    android:hint="Type or record your spoken answer here..."
+                    app:boxStrokeColor="@color/cyan_glow"
+                    app:hintTextColor="@color/cyan_glow">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etUserSpeech"
@@ -132,43 +145,51 @@
                         android:layout_height="wrap_content"
                         android:gravity="top|start"
                         android:inputType="textMultiLine"
-                        android:minLines="3" />
+                        android:minLines="3"
+                        android:textColor="@color/text_primary" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Evaluate Button -->
+                <!-- Gradient CTA Evaluate Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEvaluate"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_height="@dimen/btn_height"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:backgroundTint="@null"
+                    android:background="@drawable/bg_btn_primary_gradient"
                     android:text="Evaluate My Speech"
-                    app:cornerRadius="12dp" />
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:cornerRadius="@dimen/btn_corner_radius" />
 
                 <com.google.android.material.progressindicator.CircularProgressIndicator
                     android:id="@+id/progressBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/margin_small"
                     android:indeterminate="true"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    app:indicatorColor="@color/cyan_glow" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Evaluation Results Card -->
+        <!-- Evaluation Results Glowing Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/margin_medium"
             android:visibility="gone"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="1dp"
-            app:strokeColor="?attr/colorPrimary"
+            app:cardBackgroundColor="@color/bg_dark_card_elevated"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="6dp"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/indigo_glow"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardInput"
@@ -178,20 +199,22 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="@dimen/margin_large">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Evaluation Results"
+                    android:text="AI Coach Evaluation"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/cyan_glow"
                     android:textStyle="bold" />
 
-                <!-- Scores Grid -->
+                <!-- Scores Grid Container -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:baselineAligned="false"
                     android:orientation="horizontal">
 
                     <!-- Overall Score -->
@@ -208,14 +231,15 @@
                             android:layout_height="wrap_content"
                             android:text="85"
                             android:textAppearance="?attr/textAppearanceHeadlineLarge"
-                            android:textColor="?attr/colorPrimary"
+                            android:textColor="@color/score_green"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Overall Score"
-                            android:textAppearance="?attr/textAppearanceLabelMedium" />
+                            android:text="Overall"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            android:textColor="@color/text_secondary" />
 
                     </LinearLayout>
 
@@ -233,13 +257,15 @@
                             android:layout_height="wrap_content"
                             android:text="88%"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textColor="@color/cyan_glow"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Grammar"
-                            android:textAppearance="?attr/textAppearanceLabelMedium" />
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            android:textColor="@color/text_secondary" />
 
                     </LinearLayout>
 
@@ -257,42 +283,44 @@
                             android:layout_height="wrap_content"
                             android:text="82%"
                             android:textAppearance="?attr/textAppearanceTitleLarge"
+                            android:textColor="@color/purple_glow"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Fluency"
-                            android:textAppearance="?attr/textAppearanceLabelMedium" />
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
+                            android:textColor="@color/text_secondary" />
 
                     </LinearLayout>
 
                 </LinearLayout>
 
-                <!-- Proficiency Badge -->
+                <!-- Glowing Proficiency Badge -->
                 <TextView
                     android:id="@+id/tvProficiencyBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp"
-                    android:background="@drawable/ic_launcher_background"
+                    android:layout_marginTop="@dimen/margin_medium"
+                    android:background="@drawable/bg_badge_fluent"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="6dp"
                     android:text="PROFICIENCY: FLUENT"
                     android:textAppearance="?attr/textAppearanceLabelLarge"
-                    android:textColor="?attr/colorPrimary"
+                    android:textColor="@color/badge_text_fluent"
                     android:textStyle="bold" />
 
-                <!-- Feedback Notes -->
+                <!-- Feedback Notes Text -->
                 <TextView
                     android:id="@+id/tvFeedbackNotes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="@dimen/margin_medium"
                     android:text="Great job! Clear articulation, good vocabulary, and strong sentence flow."
                     android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:textColor="@color/text_primary" />
 
             </LinearLayout>
 

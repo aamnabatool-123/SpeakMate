@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Deep Dark Navy / Midnight Tones -->
+    <color name="bg_dark_navy">#0A0E1A</color>
+    <color name="bg_dark_indigo">#0F172A</color>
+    <color name="bg_dark_surface">#131B2E</color>
+    <color name="bg_dark_card">#182238</color>
+    <color name="bg_dark_card_elevated">#1E2A47</color>
+    <color name="bg_dark_card_stroke">#2D3D63</color>
+
+    <!-- Glowing Accent Palette -->
+    <color name="cyan_glow">#38BDF8</color>
+    <color name="cyan_bright">#06B6D4</color>
+    <color name="indigo_glow">#6366F1</color>
+    <color name="indigo_bright">#818CF8</color>
+    <color name="purple_glow">#A855F7</color>
+    <color name="purple_dark">#581C87</color>
+    <color name="electric_blue">#2563EB</color>
+
+    <!-- Pill & Option Button States -->
+    <color name="pill_selected_bg">#1E1B4B</color>
+    <color name="pill_selected_stroke">#818CF8</color>
+    <color name="pill_selected_text">#FFFFFF</color>
+    <color name="pill_unselected_bg">#151C2D</color>
+    <color name="pill_unselected_stroke">#26334F</color>
+    <color name="pill_unselected_text">#94A3B8</color>
+
+    <!-- Text Palette -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <!-- Score & Metric Glowing Colors -->
+    <color name="score_green">#34D399</color>
+    <color name="score_cyan">#38BDF8</color>
+    <color name="score_purple">#C084FC</color>
+    <color name="badge_bg_fluent">#064E3B</color>
+    <color name="badge_text_fluent">#6EE7B7</color>
 </resources>
