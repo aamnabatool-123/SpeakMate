@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * ELSA-inspired Welcome & Authentication Activity featuring auto-sliding 3-column feature cards,
+ * ELSA-inspired Welcome & Authentication Activity featuring auto-sliding 3-column photo grid cards,
  * 3-dot indicator, and dark navy glowing Material Design 3 UI wired with Firebase Auth.
  */
 public class LoginActivity extends AppCompatActivity {
@@ -57,18 +57,21 @@ public class LoginActivity extends AppCompatActivity {
                 "FEATURE 01",
                 "AI Speaking Coach",
                 "Practice real English conversations anytime with instant AI guidance.",
+                R.drawable.grid5, R.drawable.grid6, R.drawable.grid7,
                 "Grammar", "Fluency", "Feedback"
         ));
         items.add(new WelcomeCardAdapter.WelcomeCardItem(
                 "FEATURE 02",
                 "Real-time Scoring",
                 "Track your progress with instant accuracy, tense, and fluency scores.",
+                R.drawable.grid8, R.drawable.grid9, R.drawable.grid10,
                 "Tense", "Articles", "Word Order"
         ));
         items.add(new WelcomeCardAdapter.WelcomeCardItem(
                 "FEATURE 03",
                 "Interactive Topics",
                 "Master daily routines, job interviews, and travel conversations.",
+                R.drawable.grid11, R.drawable.grid12, R.drawable.grid13,
                 "Beginner", "Intermediate", "Advanced"
         ));
 
