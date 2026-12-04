@@ -15,6 +15,7 @@ import com.example.speakmate.MainActivity;
 import com.example.speakmate.R;
 import com.example.speakmate.databinding.ActivityLoginBinding;
 import com.example.speakmate.databinding.DialogAuthFormBinding;
+import com.example.speakmate.repository.UserProfileRepository;
 import com.example.speakmate.viewmodel.AuthViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -29,6 +30,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthViewModel authViewModel;
+    private UserProfileRepository profileRepository;
 
     private BottomSheetDialog authDialog;
     private DialogAuthFormBinding dialogBinding;
@@ -45,6 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         authViewModel = new ViewModelProvider(this).get(AuthViewModel.class);
+        profileRepository = new UserProfileRepository(this);
 
         setupAutoSlidingCards();
         setupObservers();
@@ -121,13 +124,13 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupObservers() {
-        // Observe current user session (redirect to main if already logged in)
+        // Observe current user session (redirect if already logged in)
         authViewModel.getCurrentUserLiveData().observe(this, firebaseUser -> {
             if (firebaseUser != null) {
                 if (authDialog != null && authDialog.isShowing()) {
                     authDialog.dismiss();
                 }
-                navigateToMain();
+                navigateToNextScreen();
             }
         });
 
@@ -145,7 +148,7 @@ public class LoginActivity extends AppCompatActivity {
                         authDialog.dismiss();
                     }
                     Toast.makeText(this, "Welcome " + (resource.data != null ? resource.data.getEmail() : ""), Toast.LENGTH_SHORT).show();
-                    navigateToMain();
+                    navigateToNextScreen();
                     break;
                 case ERROR:
                     showAuthLoading(false);
@@ -158,7 +161,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setupListeners() {
         binding.btnLogInOrSignUp.setOnClickListener(v -> showAuthBottomSheet());
-        binding.btnContinueGuest.setOnClickListener(v -> navigateToMain());
+        binding.btnContinueGuest.setOnClickListener(v -> navigateToNextScreen());
     }
 
     private void showAuthBottomSheet() {
@@ -221,8 +224,13 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    private void navigateToMain() {
-        Intent intent = new Intent(this, MainActivity.class);
+    private void navigateToNextScreen() {
+        Intent intent;
+        if (!profileRepository.isOnboardingCompleted()) {
+            intent = new Intent(this, OnboardingActivity.class);
+        } else {
+            intent = new Intent(this, MainActivity.class);
+        }
         startActivity(intent);
         finish();
     }
