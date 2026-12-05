@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_dark_main_gradient">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Top Bar with Back Arrow -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="12dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_launcher_foreground"
+                app:tint="@color/cyan_glow" />
+
+            <TextView
+                android:id="@+id/tvCoachHeaderTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Coach Training"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="@color/cyan_glow"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Progress Bar for Quiz / Steps -->
+        <ProgressBar
+            android:id="@+id/progressBarCoach"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="8dp"
+            android:max="10"
+            android:progress="1"
+            android:progressDrawable="@drawable/bg_top_progress_fill" />
+
+        <TextView
+            android:id="@+id/tvStepCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Step 1: Training"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="@color/text_secondary"
+            android:textStyle="bold" />
+
+        <!-- STEP 1: TRAINING CONTAINER (5 cards) -->
+        <LinearLayout
+            android:id="@+id/layoutStepTraining"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvLessonTitleMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lesson Title"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
+            <!-- Card 1: Rule / Formula / Pattern Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/bg_dark_card"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="@color/indigo_glow">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚡ Rule / Formula / Pattern"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="@color/score_green"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTrainingRuleText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Rule description..."
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Cards 2–4: Don't Say / Say Cards Container -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="🚫 Don't Say vs ✅ Say"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="@color/purple_glow"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/containerTrainingDontSays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <!-- Card 5: Example Dialogue Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/bg_dark_card"
+                app:cardCornerRadius="16dp"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="@color/bg_dark_card_stroke">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💬 Example Dialogue"
+                        android:textAppearance="?attr/textAppearanceTitleSmall"
+                        android:textColor="@color/cyan_glow"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTrainingExample"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Example dialogue..."
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="italic" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Continue to Practice Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnContinueToPractice"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@null"
+                android:background="@drawable/bg_btn_primary_gradient"
+                android:text="Continue to Practice ▶"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:cornerRadius="14dp" />
+        </LinearLayout>
+
+        <!-- STEP 2: PRACTICE QUIZ CONTAINER -->
+        <LinearLayout
+            android:id="@+id/layoutStepQuiz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvQuizQuestionPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Question prompt..."
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
+            <!-- Options Container -->
+            <LinearLayout
+                android:id="@+id/containerQuizOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical" />
+
+            <!-- Feedback & Next Question -->
+            <LinearLayout
+                android:id="@+id/layoutQuizFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvQuizFeedbackText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Correct! • Score: 100%"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/score_green"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNextQuizQuestion"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="12dp"
+                    android:backgroundTint="@null"
+                    android:background="@drawable/bg_btn_primary_gradient"
+                    android:text="Next Question ▶"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- STEP 3: SCORE + NEXT CONTAINER -->
+        <LinearLayout
+            android:id="@+id/layoutStepScore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvScoreStars"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⭐ ⭐ ⭐"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/tvScoreTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Lesson Completed!"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="@color/score_green"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvScoreSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Score: 10 / 10 • 100% • +50 XP"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/cyan_glow"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScorePrimaryAction"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="28dp"
+                android:backgroundTint="@null"
+                android:background="@drawable/bg_btn_primary_gradient"
+                android:text="Next Lesson ▶"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBackToCoaches"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Back to Coaches"
+                android:textColor="@color/cyan_glow"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/cyan_glow" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -25,6 +25,7 @@ import java.util.List;
 /**
  * ELSA-inspired Welcome & Authentication Activity featuring auto-sliding 3-column photo grid cards,
  * 3-dot indicator, and dark navy glowing Material Design 3 UI wired with Firebase Auth.
+ * Routes Continue as guest, Log in, and Sign up into the step-by-step OnboardingActivity setup.
  */
 public class LoginActivity extends AppCompatActivity {
 
@@ -35,6 +36,7 @@ public class LoginActivity extends AppCompatActivity {
     private BottomSheetDialog authDialog;
     private DialogAuthFormBinding dialogBinding;
     private boolean isSignUpMode = false;
+    private boolean isUserInitiatedAuth = false;
 
     private final Handler autoScrollHandler = new Handler(Looper.getMainLooper());
     private Runnable autoScrollRunnable;
@@ -81,7 +83,6 @@ public class LoginActivity extends AppCompatActivity {
         WelcomeCardAdapter adapter = new WelcomeCardAdapter(items);
         binding.viewPagerCards.setAdapter(adapter);
 
-        // Page change callback to update 3-dot indicator
         binding.viewPagerCards.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
@@ -91,7 +92,6 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        // Continuous smooth auto-sliding runnable
         autoScrollRunnable = new Runnable() {
             @Override
             public void run() {
@@ -124,13 +124,19 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void setupObservers() {
-        // Observe current user session (redirect if already logged in)
+        // Observe existing session on activity startup
         authViewModel.getCurrentUserLiveData().observe(this, firebaseUser -> {
-            if (firebaseUser != null) {
+            if (firebaseUser != null && !isUserInitiatedAuth) {
                 if (authDialog != null && authDialog.isShowing()) {
                     authDialog.dismiss();
                 }
-                navigateToNextScreen();
+                // Existing session check
+                if (profileRepository.isOnboardingCompleted()) {
+                    startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                } else {
+                    startActivity(new Intent(LoginActivity.this, OnboardingActivity.class));
+                }
+                finish();
             }
         });
 
@@ -147,8 +153,11 @@ public class LoginActivity extends AppCompatActivity {
                     if (authDialog != null && authDialog.isShowing()) {
                         authDialog.dismiss();
                     }
-                    Toast.makeText(this, "Welcome " + (resource.data != null ? resource.data.getEmail() : ""), Toast.LENGTH_SHORT).show();
-                    navigateToNextScreen();
+                    String userEmail = resource.data != null && resource.data.getEmail() != null ? resource.data.getEmail() : "";
+                    Toast.makeText(this, "Welcome " + userEmail, Toast.LENGTH_SHORT).show();
+
+                    // Always route newly logged in / signed up user into onboarding setup
+                    navigateToOnboarding();
                     break;
                 case ERROR:
                     showAuthLoading(false);
@@ -161,7 +170,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setupListeners() {
         binding.btnLogInOrSignUp.setOnClickListener(v -> showAuthBottomSheet());
-        binding.btnContinueGuest.setOnClickListener(v -> navigateToNextScreen());
+        binding.btnContinueGuest.setOnClickListener(v -> navigateToOnboarding());
     }
 
     private void showAuthBottomSheet() {
@@ -194,6 +203,7 @@ public class LoginActivity extends AppCompatActivity {
         }
         dialogBinding.tilPassword.setError(null);
 
+        isUserInitiatedAuth = true;
         if (isSignUpMode) {
             authViewModel.signUp(email, password);
         } else {
@@ -224,13 +234,8 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
-    private void navigateToNextScreen() {
-        Intent intent;
-        if (!profileRepository.isOnboardingCompleted()) {
-            intent = new Intent(this, OnboardingActivity.class);
-        } else {
-            intent = new Intent(this, MainActivity.class);
-        }
+    private void navigateToOnboarding() {
+        Intent intent = new Intent(this, OnboardingActivity.class);
         startActivity(intent);
         finish();
     }

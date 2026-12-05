@@ -17,6 +17,8 @@ import com.example.speakmate.databinding.ActivityOnboardingBinding;
 import com.example.speakmate.model.UserProfile;
 import com.example.speakmate.repository.UserProfileRepository;
 import com.example.speakmate.util.TextToSpeechHelper;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,7 +26,7 @@ import java.util.List;
 
 /**
  * Step-by-step interactive onboarding wizard featuring top progress indicator,
- * TTS prompt narration, option pills selection, and Firestore profile persistence.
+ * TTS prompt narration, option pills selection, and Firestore/local profile persistence.
  */
 public class OnboardingActivity extends AppCompatActivity {
 
@@ -217,6 +219,7 @@ public class OnboardingActivity extends AppCompatActivity {
             boolean isSelected = option.equals(currentSelection);
             View pillView = createPillView(option, isSelected, v -> {
                 listener.onSelected(option);
+                ttsHelper.speak("Selected " + option);
                 renderStep(currentStep);
             });
             binding.optionsContainer.addView(pillView);
@@ -230,9 +233,11 @@ public class OnboardingActivity extends AppCompatActivity {
             View pillView = createPillView(option, isSelected, v -> {
                 if (isSelected) {
                     currentSelections.remove(option);
+                    ttsHelper.speak("Deselected " + option);
                 } else {
                     if (currentSelections.size() < maxLimit) {
                         currentSelections.add(option);
+                        ttsHelper.speak("Selected " + option);
                     } else {
                         Toast.makeText(this, "Select up to " + maxLimit + " topics", Toast.LENGTH_SHORT).show();
                     }
@@ -279,9 +284,18 @@ public class OnboardingActivity extends AppCompatActivity {
     }
 
     private void completeOnboarding() {
+        FirebaseUser user = null;
+        try {
+            user = FirebaseAuth.getInstance().getCurrentUser();
+        } catch (Exception ignored) {
+        }
+
+        String uid = user != null ? user.getUid() : "guest_user";
+        String email = (user != null && user.getEmail() != null) ? user.getEmail() : "guest@speakmate.app";
+
         UserProfile profile = new UserProfile(
-                "temp_uid",
-                "user@speakmate.app",
+                uid,
+                email,
                 selectedNativeLang,
                 selectedLevel,
                 selectedGoal,

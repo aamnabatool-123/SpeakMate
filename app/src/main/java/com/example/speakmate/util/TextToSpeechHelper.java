@@ -61,6 +61,15 @@ public class TextToSpeechHelper implements TextToSpeech.OnInitListener {
     }
 
     /**
+     * Sets speech rate speed factor.
+     */
+    public void setSpeechRate(float rate) {
+        if (isInitialized && tts != null) {
+            tts.setSpeechRate(rate);
+        }
+    }
+
+    /**
      * Stops current speech playback.
      */
     public void stop() {

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_card_dark_16dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- Skill Icon Circle -->
+    <ImageView
+        android:id="@+id/imgSkillCircle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_skill_circle_blue"
+        android:contentDescription="Skill Type"
+        android:padding="10dp"
+        android:src="@drawable/ic_mic" />
+
+    <!-- Lesson Title and Difficulty -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvLessonTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Do you know these terms?"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="EASY"
+            android:textColor="@color/discover_green_accent"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Right Lock Icon -->
+    <ImageView
+        android:id="@+id/imgLock"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:contentDescription="Lock"
+        android:src="@drawable/ic_lock" />
+
+</LinearLayout>

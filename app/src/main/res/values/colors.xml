@@ -41,4 +41,14 @@
     <color name="score_purple">#C084FC</color>
     <color name="badge_bg_fluent">#064E3B</color>
     <color name="badge_text_fluent">#6EE7B7</color>
+
+    <!-- Discover Custom Palette -->
+    <color name="discover_bg_dark">#0F0F1A</color>
+    <color name="discover_bg_card">#1E1E2E</color>
+    <color name="discover_card_border">#2A2A3D</color>
+    <color name="discover_blue_btn">#3B82F6</color>
+    <color name="discover_orange_btn">#FF8A00</color>
+    <color name="discover_grey_text">#9CA3AF</color>
+    <color name="discover_green_accent">#10B981</color>
+    <color name="discover_red_accent">#EF4444</color>
 </resources>

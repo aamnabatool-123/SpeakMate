@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.speakmate.model.SpeakingEvaluationResult;
+import com.example.speakmate.util.LocalSpeechEvaluator;
 import com.example.speakmate.util.Resource;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -11,13 +12,11 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * Repository responsible for evaluating speech and managing evaluation data
- * in Cloud Firestore with a local mock evaluator fallback for testing.
+ * in Cloud Firestore with on-device fast local scoring logic.
  */
 public class SpeakingRepository {
 
@@ -35,8 +34,7 @@ public class SpeakingRepository {
     }
 
     /**
-     * Evaluates user speech response against a prompt and saves the result to Firestore.
-     * Uses a heuristic mock scorer before external API/ML integration.
+     * Evaluates user speech response against a prompt locally on device and saves the result to Firestore if authenticated.
      *
      * @param prompt The speaking topic / question prompt.
      * @param userResponse The transcript of user's spoken answer.
@@ -51,26 +49,36 @@ public class SpeakingRepository {
             return liveData;
         }
 
-        // 1. Perform mock scoring calculation for offline/testing phase
-        SpeakingEvaluationResult result = calculateMockEvaluation(prompt, userResponse);
+        // 1. Perform fast local scoring calculation derived from dataset & linguistic heuristics
+        SpeakingEvaluationResult result = LocalSpeechEvaluator.evaluate(prompt, userResponse);
 
-        FirebaseUser user = auth.getCurrentUser();
+        FirebaseUser user = auth != null ? auth.getCurrentUser() : null;
+
         if (user != null) {
             result.setUserId(user.getUid());
 
             // 2. Save result to Firestore under users/{userId}/evaluations
-            firestore.collection("users")
-                    .document(user.getUid())
-                    .collection("evaluations")
-                    .document(result.getId())
-                    .set(result)
-                    .addOnSuccessListener(aVoid -> liveData.setValue(Resource.success(result)))
-                    .addOnFailureListener(e -> {
-                        // Return local result even if Firestore save fails temporarily
-                        liveData.setValue(Resource.success(result));
-                    });
+            try {
+                if (firestore != null) {
+                    firestore.collection("users")
+                            .document(user.getUid())
+                            .collection("evaluations")
+                            .document(result.getId())
+                            .set(result)
+                            .addOnSuccessListener(aVoid -> liveData.setValue(Resource.success(result)))
+                            .addOnFailureListener(e -> {
+                                // Return local result even if Firestore save fails temporarily or offline
+                                liveData.setValue(Resource.success(result));
+                            });
+                } else {
+                    liveData.setValue(Resource.success(result));
+                }
+            } catch (Exception e) {
+                liveData.setValue(Resource.success(result));
+            }
         } else {
             // Guest or unauthenticated mode fallback
+            result.setUserId("guest_user");
             liveData.setValue(Resource.success(result));
         }
 
@@ -84,81 +92,35 @@ public class SpeakingRepository {
         MutableLiveData<Resource<List<SpeakingEvaluationResult>>> liveData = new MutableLiveData<>();
         liveData.setValue(Resource.loading());
 
-        FirebaseUser user = auth.getCurrentUser();
+        FirebaseUser user = auth != null ? auth.getCurrentUser() : null;
+
         if (user == null) {
             liveData.setValue(Resource.success(new ArrayList<>()));
             return liveData;
         }
 
-        firestore.collection("users")
-                .document(user.getUid())
-                .collection("evaluations")
-                .orderBy("timestamp", Query.Direction.DESCENDING)
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    List<SpeakingEvaluationResult> list = queryDocumentSnapshots.toObjects(SpeakingEvaluationResult.class);
-                    liveData.setValue(Resource.success(list));
-                })
-                .addOnFailureListener(e -> {
-                    String msg = e.getMessage() != null ? e.getMessage() : "Failed to load evaluation history.";
-                    liveData.setValue(Resource.error(msg));
-                });
+        try {
+            if (firestore != null) {
+                firestore.collection("users")
+                        .document(user.getUid())
+                        .collection("evaluations")
+                        .orderBy("timestamp", Query.Direction.DESCENDING)
+                        .get()
+                        .addOnSuccessListener(queryDocumentSnapshots -> {
+                            List<SpeakingEvaluationResult> list = queryDocumentSnapshots.toObjects(SpeakingEvaluationResult.class);
+                            liveData.setValue(Resource.success(list));
+                        })
+                        .addOnFailureListener(e -> {
+                            String msg = e.getMessage() != null ? e.getMessage() : "Failed to load evaluation history.";
+                            liveData.setValue(Resource.error(msg));
+                        });
+            } else {
+                liveData.setValue(Resource.success(new ArrayList<>()));
+            }
+        } catch (Exception e) {
+            liveData.setValue(Resource.success(new ArrayList<>()));
+        }
 
         return liveData;
-    }
-
-    /**
-     * Internal heuristic mock evaluator for initial testing before ML backend integration.
-     */
-    private SpeakingEvaluationResult calculateMockEvaluation(String prompt, String response) {
-        String trimmed = response.trim();
-        String[] words = trimmed.split("\\s+");
-        int wordCount = words.length;
-
-        // Base scores based on response length and detail
-        int baseGrammar = Math.min(95, 60 + wordCount * 2);
-        int baseFluency = Math.min(95, 55 + wordCount * 2);
-
-        // Check for common hesitation fillers (um, er, ah, like)
-        String lower = trimmed.toLowerCase();
-        int hesitationCount = 0;
-        String[] fillers = {"um", "er", "ah", "like", "you know"};
-        for (String filler : fillers) {
-            if (lower.contains(filler)) {
-                hesitationCount++;
-            }
-        }
-
-        int grammarScore = Math.max(40, baseGrammar - (hesitationCount * 4));
-        int fluencyScore = Math.max(35, baseFluency - (hesitationCount * 6));
-        int overallScore = (int) Math.round(0.5 * grammarScore + 0.5 * fluencyScore);
-
-        String proficiency;
-        String feedback;
-        if (overallScore >= 80) {
-            proficiency = "Fluent";
-            feedback = "Great job! Clear articulation, good vocabulary, and strong sentence flow.";
-        } else if (overallScore >= 60) {
-            proficiency = "Developing";
-            feedback = "Good response! Try reducing pause fillers ('um', 'er') and expanding sentence length.";
-        } else {
-            proficiency = "Needs_Practice";
-            feedback = "Keep practicing! Focus on basic past/present tenses and smooth sentence structures.";
-        }
-
-        SpeakingEvaluationResult result = new SpeakingEvaluationResult(
-                UUID.randomUUID().toString(),
-                "guest_user",
-                prompt,
-                trimmed,
-                grammarScore,
-                fluencyScore,
-                overallScore,
-                proficiency,
-                feedback
-        );
-        result.setTimestamp(new Date());
-
-        return result;
     }
 }
