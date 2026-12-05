@@ -14,10 +14,20 @@ import java.util.List;
 
 public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHolder> {
 
+    public interface OnMessageClickListener {
+        void onMessageClick(AiChatMessage message);
+    }
+
     private final List<AiChatMessage> messages;
+    private final OnMessageClickListener listener;
 
     public AiChatAdapter(List<AiChatMessage> messages) {
+        this(messages, null);
+    }
+
+    public AiChatAdapter(List<AiChatMessage> messages, OnMessageClickListener listener) {
         this.messages = messages;
+        this.listener = listener;
     }
 
     @NonNull
@@ -39,6 +49,12 @@ public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHo
             holder.binding.layoutUserBubble.setVisibility(View.GONE);
             holder.binding.layoutTutorBubble.setVisibility(View.VISIBLE);
             holder.binding.tvTutorMessage.setText(message.getMessage());
+
+            holder.binding.layoutTutorBubble.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onMessageClick(message);
+                }
+            });
         }
     }
 

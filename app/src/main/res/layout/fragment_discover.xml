@@ -143,19 +143,6 @@
                     android:textColor="@color/discover_grey_text"
                     android:textSize="13sp" />
 
-                <Button
-                    android:id="@+id/btnBannerUpgrade"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_orange_btn"
-                    android:paddingHorizontal="20dp"
-                    android:text="Upgrade Now"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
             </LinearLayout>
 
             <ImageView

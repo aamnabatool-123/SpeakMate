@@ -4,8 +4,6 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -23,6 +21,7 @@ import com.example.speakmate.databinding.ActivityAiTutorBinding;
 import com.example.speakmate.model.AiChatMessage;
 import com.example.speakmate.ui.adapter.AiChatAdapter;
 import com.example.speakmate.util.AiTutorConfig;
+import com.example.speakmate.util.TextToSpeechHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +33,7 @@ public class AiTutorActivity extends AppCompatActivity {
     private final List<AiChatMessage> messageList = new ArrayList<>();
     private AiChatAdapter adapter;
     private SpeechRecognizer speechRecognizer;
+    private TextToSpeechHelper ttsHelper;
     private static final int PERMISSION_REQUEST_CODE = 101;
 
     @Override
@@ -42,12 +42,14 @@ public class AiTutorActivity extends AppCompatActivity {
         binding = ActivityAiTutorBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        ttsHelper = new TextToSpeechHelper(this);
+
         setupToolbarAndChips();
         setupRecyclerView();
         setupInputAndSpeech();
 
-        // Welcome message from AI Tutor
-        addTutorMessage("Hello! I'm your AI English Tutor. You can practice free speaking, interview questions, or grammar fixes anytime! What would you like to talk about today?");
+        // Initial welcome message from AI Tutor
+        addTutorMessage("Hello! I'm your AI English Tutor powered by Gemini. You can practice free speaking, interview questions, or grammar fixes anytime! What would you like to talk about today?");
     }
 
     private void setupToolbarAndChips() {
@@ -75,7 +77,11 @@ public class AiTutorActivity extends AppCompatActivity {
     }
 
     private void setupRecyclerView() {
-        adapter = new AiChatAdapter(messageList);
+        adapter = new AiChatAdapter(messageList, message -> {
+            if (ttsHelper != null && message != null && !message.isUser()) {
+                ttsHelper.speak(message.getMessage());
+            }
+        });
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         layoutManager.setStackFromEnd(true);
         binding.rvChatMessages.setLayoutManager(layoutManager);
@@ -98,17 +104,53 @@ public class AiTutorActivity extends AppCompatActivity {
         String text = binding.etMessage.getText().toString().trim();
         if (text.isEmpty()) return;
 
-        // Add user message
+        // 1. Add user message
         messageList.add(new AiChatMessage(String.valueOf(System.currentTimeMillis()), text, true, System.currentTimeMillis()));
         adapter.notifyItemInserted(messageList.size() - 1);
+
+        // 2. Add temporary loading tutor message
+        int loadingIndex = messageList.size();
+        messageList.add(new AiChatMessage("loading_" + System.currentTimeMillis(), "AI Tutor is typing...", false, System.currentTimeMillis()));
+        adapter.notifyItemInserted(loadingIndex);
+
         binding.rvChatMessages.smoothScrollToPosition(messageList.size() - 1);
         binding.etMessage.setText("");
+        binding.btnSend.setEnabled(false);
 
-        // Simulate AI response delay
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            String tutorReply = AiTutorConfig.generateLocalTutorReply(text);
-            addTutorMessage(tutorReply);
-        }, 600);
+        // 3. Send to Gemini API (or fallback if key missing/invalid/error)
+        AiTutorConfig.generateGeminiTutorReply(messageList, text, new AiTutorConfig.TutorCallback() {
+            @Override
+            public void onSuccess(String reply) {
+                binding.btnSend.setEnabled(true);
+                replaceOrAddTutorMessage(loadingIndex, reply);
+                if (ttsHelper != null) {
+                    ttsHelper.speak(reply);
+                }
+            }
+
+            @Override
+            public void onError(String errorMessage, String fallbackReply) {
+                binding.btnSend.setEnabled(true);
+                if (errorMessage != null && !errorMessage.isEmpty()) {
+                    Toast.makeText(AiTutorActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+                }
+                replaceOrAddTutorMessage(loadingIndex, fallbackReply);
+                if (ttsHelper != null) {
+                    ttsHelper.speak(fallbackReply);
+                }
+            }
+        });
+    }
+
+    private void replaceOrAddTutorMessage(int loadingIndex, String replyText) {
+        if (loadingIndex >= 0 && loadingIndex < messageList.size()
+                && "AI Tutor is typing...".equals(messageList.get(loadingIndex).getMessage())) {
+            messageList.set(loadingIndex, new AiChatMessage(String.valueOf(System.currentTimeMillis()), replyText, false, System.currentTimeMillis()));
+            adapter.notifyItemChanged(loadingIndex);
+        } else {
+            addTutorMessage(replyText);
+        }
+        binding.rvChatMessages.smoothScrollToPosition(messageList.size() - 1);
     }
 
     private void addTutorMessage(String text) {
@@ -184,6 +226,9 @@ public class AiTutorActivity extends AppCompatActivity {
         super.onDestroy();
         if (speechRecognizer != null) {
             speechRecognizer.destroy();
+        }
+        if (ttsHelper != null) {
+            ttsHelper.shutdown();
         }
     }
 }

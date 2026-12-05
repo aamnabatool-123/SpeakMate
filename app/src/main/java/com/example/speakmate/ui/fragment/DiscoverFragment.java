@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -49,9 +48,6 @@ public class DiscoverFragment extends Fragment {
     }
 
     private void setupClickListeners() {
-        binding.btnBannerUpgrade.setOnClickListener(v ->
-                Toast.makeText(getContext(), "Upgrade to SpeakMate Premium!", Toast.LENGTH_SHORT).show());
-
         // 3 Navigation Cards
         binding.cardNavStudySets.setOnClickListener(v ->
                 startActivity(new Intent(getContext(), StudySetsActivity.class)));

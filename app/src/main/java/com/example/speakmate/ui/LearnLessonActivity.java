@@ -16,7 +16,9 @@ import com.example.speakmate.R;
 import com.example.speakmate.databinding.ActivityLearnLessonBinding;
 import com.example.speakmate.model.SpeakingEvaluationResult;
 import com.example.speakmate.repository.UserProfileRepository;
+import com.example.speakmate.util.DatasetEvaluator;
 import com.example.speakmate.util.LocalSpeechEvaluator;
+import com.example.speakmate.util.ProgressTracker;
 import com.example.speakmate.util.TextToSpeechHelper;
 
 import java.util.ArrayList;
@@ -402,6 +404,17 @@ public class LearnLessonActivity extends AppCompatActivity {
         binding.tvCompletionScore.setText("Unit 1 Completed Successfully! • +100 XP Earned");
 
         learnPrefs.edit().putBoolean("unit1_completed", true).apply();
+
+        ProgressTracker.recordCompletion(
+                this,
+                "UNIT-1",
+                "Unit 1: What's Your Job?",
+                "Vocabulary",
+                90,
+                15,
+                180,
+                System.currentTimeMillis()
+        );
 
         if (ttsHelper != null) {
             ttsHelper.speak("Great Job! You finished Unit 1.");

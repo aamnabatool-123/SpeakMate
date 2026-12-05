@@ -12,7 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.speakmate.databinding.ActivitySpeechAnalyzerBinding;
 import com.example.speakmate.model.SpeakingEvaluationResult;
+import com.example.speakmate.util.DatasetEvaluator;
 import com.example.speakmate.util.LocalSpeechEvaluator;
+import com.example.speakmate.util.ProgressTracker;
 import com.example.speakmate.util.TextToSpeechHelper;
 
 import java.util.ArrayList;
@@ -110,7 +112,18 @@ public class SpeechAnalyzerActivity extends AppCompatActivity {
         }
         binding.tilUserResponse.setError(null);
 
-        SpeakingEvaluationResult result = LocalSpeechEvaluator.evaluate(prompt, response);
+        SpeakingEvaluationResult result = DatasetEvaluator.evaluate(this, prompt, response);
+
+        ProgressTracker.recordCompletion(
+                this,
+                result.getId() != null ? result.getId() : "SM-EVAL",
+                prompt,
+                "Pronunciation",
+                result.getOverallScore(),
+                response.split("\\s+").length,
+                30,
+                System.currentTimeMillis()
+        );
 
         binding.cardResult.setVisibility(View.VISIBLE);
         binding.tvOverallScore.setText("Overall Score: " + result.getOverallScore() + "% (" + result.getProficiencyLevel() + ")");
