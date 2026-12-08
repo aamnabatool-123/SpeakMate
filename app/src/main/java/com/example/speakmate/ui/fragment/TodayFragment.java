@@ -17,8 +17,6 @@ import com.example.speakmate.model.UserProfile;
 import com.example.speakmate.repository.UserProfileRepository;
 import com.example.speakmate.ui.DictionaryActivity;
 import com.example.speakmate.ui.GrammarMasteryActivity;
-import com.example.speakmate.ui.ShadowingActivity;
-import com.example.speakmate.ui.ShortVideosActivity;
 import com.example.speakmate.ui.SoundPracticeActivity;
 import com.example.speakmate.ui.SpeechAnalyzerActivity;
 import com.example.speakmate.ui.VoiceModulationActivity;
@@ -26,7 +24,7 @@ import com.example.speakmate.ui.VoiceModulationActivity;
 /**
  * Today Screen fragment featuring streak/gems/XP header, 7 day circles,
  * Today's Tasks (Practice sounds, Finish 3 lessons on Learn, Practice grammar),
- * Your Journey card, and 5 AI Tools (Speech Analyzer, Voice Modulation, Short Videos, Shadowing, Dictionary).
+ * Your Journey card, and 3 AI Tools (Speech Analyzer, Voice Modulation, Dictionary).
  */
 public class TodayFragment extends Fragment {
 
@@ -86,15 +84,7 @@ public class TodayFragment extends Fragment {
         binding.cardToolVoiceModulation.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), VoiceModulationActivity.class)));
 
-        // AI Tool 3: Short Videos (BETA)
-        binding.cardToolShortVideos.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), ShortVideosActivity.class)));
-
-        // AI Tool 4: Shadowing (BETA)
-        binding.cardToolShadowing.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), ShadowingActivity.class)));
-
-        // AI Tool 5: Dictionary
+        // AI Tool 3: Dictionary
         binding.cardToolDictionary.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), DictionaryActivity.class)));
     }

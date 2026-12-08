@@ -11,15 +11,15 @@
     <!-- 70x70dp Rounded Square Left Image -->
     <RelativeLayout
         android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:background="@drawable/bg_banner_gradient">
+        android:layout_height="70dp">
 
         <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_centerInParent="true"
+            android:id="@+id/imgUnitIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:contentDescription="Unit Graphic"
-            android:src="@drawable/ic_graduation_cap" />
+            android:scaleType="centerCrop"
+            android:src="@drawable/grid1" />
 
     </RelativeLayout>
 

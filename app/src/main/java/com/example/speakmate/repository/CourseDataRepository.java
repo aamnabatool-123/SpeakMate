@@ -1,5 +1,7 @@
 package com.example.speakmate.repository;
 
+import com.example.speakmate.R;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,6 +14,26 @@ import java.util.Map;
 public class CourseDataRepository {
 
     private static CourseDataRepository instance;
+
+    private static final int[] COURSE_IMAGE_POOL = new int[]{
+            R.drawable.grid27,
+            R.drawable.grid29,
+            R.drawable.grid_27,
+            R.drawable.grid_29,
+            R.drawable.grid1,
+            R.drawable.grid2,
+            R.drawable.grid3,
+            R.drawable.grid4,
+            R.drawable.grid6,
+            R.drawable.grid19,
+            R.drawable.grid20,
+            R.drawable.grid21,
+            R.drawable.grid22,
+            R.drawable.grid23jpeg,
+            R.drawable.grid24,
+            R.drawable.grid25,
+            R.drawable.grid26
+    };
 
     public static class CourseSection {
         private String sectionTitle;
@@ -38,14 +60,16 @@ public class CourseDataRepository {
         private int totalLessons;
         private int completedLessons;
         private String sectionName;
+        private int imageRes;
 
-        public CourseItem(String id, String title, String totalLessonsText, int totalLessons, int completedLessons, String sectionName) {
+        public CourseItem(String id, String title, String totalLessonsText, int totalLessons, int completedLessons, String sectionName, int imageRes) {
             this.id = id;
             this.title = title;
             this.totalLessonsText = totalLessonsText;
             this.totalLessons = totalLessons;
             this.completedLessons = completedLessons;
             this.sectionName = sectionName;
+            this.imageRes = imageRes;
         }
 
         public String getId() {
@@ -70,6 +94,10 @@ public class CourseDataRepository {
 
         public String getSectionName() {
             return sectionName;
+        }
+
+        public int getImageRes() {
+            return imageRes;
         }
     }
 
@@ -168,53 +196,54 @@ public class CourseDataRepository {
 
     private void initCourses() {
         sections.clear();
+        int imageIndex = 0;
 
         // 1. EIKEN (Grade 3 & Pre-2)
         List<CourseItem> eikenCourses = new ArrayList<>();
-        eikenCourses.add(new CourseItem("c_eiken", "EIKEN (Grades 3 & Pre-2)", "0 / 60 Lessons", 60, 0, "EIKEN (Grade 3 & Pre-2)"));
+        eikenCourses.add(new CourseItem("c_eiken", "EIKEN (Grades 3 & Pre-2)", "0 / 60 Lessons", 60, 0, "EIKEN (Grade 3 & Pre-2)", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("EIKEN (Grade 3 & Pre-2)", eikenCourses));
 
         // 2. Introduction to IELTS
         List<CourseItem> ieltsCourses = new ArrayList<>();
-        ieltsCourses.add(new CourseItem("c_ielts_7", "IELTS Band 7", "0 / 90 Lessons", 90, 0, "Introduction to IELTS"));
-        ieltsCourses.add(new CourseItem("c_ielts_6", "IELTS Band 6", "0 / 90 Lessons", 90, 0, "Introduction to IELTS"));
-        ieltsCourses.add(new CourseItem("c_ielts_5", "IELTS Band 5", "0 / 90 Lessons", 90, 0, "Introduction to IELTS"));
+        ieltsCourses.add(new CourseItem("c_ielts_7", "IELTS Band 7", "0 / 90 Lessons", 90, 0, "Introduction to IELTS", R.drawable.grid5));
+        ieltsCourses.add(new CourseItem("c_ielts_6", "IELTS Band 6", "0 / 90 Lessons", 90, 0, "Introduction to IELTS", R.drawable.grid7));
+        ieltsCourses.add(new CourseItem("c_ielts_5", "IELTS Band 5", "0 / 90 Lessons", 90, 0, "Introduction to IELTS", R.drawable.grid8));
         sections.add(new CourseSection("Introduction to IELTS", ieltsCourses));
 
         // 3. Pearson PTE Prep
         List<CourseItem> pteCourses = new ArrayList<>();
-        pteCourses.add(new CourseItem("c_pte_b2", "Pearson PTE Prep (B2)", "0 / 97 Lessons", 97, 0, "Pearson PTE Prep"));
-        pteCourses.add(new CourseItem("c_pte_b1", "Pearson PTE Prep (B1)", "0 / 96 Lessons", 96, 0, "Pearson PTE Prep"));
+        pteCourses.add(new CourseItem("c_pte_b2", "Pearson PTE Prep (B2)", "0 / 97 Lessons", 97, 0, "Pearson PTE Prep", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        pteCourses.add(new CourseItem("c_pte_b1", "Pearson PTE Prep (B1)", "0 / 96 Lessons", 96, 0, "Pearson PTE Prep", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("Pearson PTE Prep", pteCourses));
 
         // 4. The Oxford University Press Aviation Series
         List<CourseItem> aviationCourses = new ArrayList<>();
-        aviationCourses.add(new CourseItem("c_aviation_ground", "English for Ground Staff", "0 / 59 Lessons", 59, 0, "The Oxford University Press Aviation Series"));
-        aviationCourses.add(new CourseItem("c_aviation_english", "Oxford Aviation English", "0 / 118 Lessons", 118, 0, "The Oxford University Press Aviation Series"));
-        aviationCourses.add(new CourseItem("c_aviation_pilots", "English for Pilots", "0 / 60 Lessons", 60, 0, "The Oxford University Press Aviation Series"));
+        aviationCourses.add(new CourseItem("c_aviation_ground", "English for Ground Staff", "0 / 59 Lessons", 59, 0, "The Oxford University Press Aviation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        aviationCourses.add(new CourseItem("c_aviation_english", "Oxford Aviation English", "0 / 118 Lessons", 118, 0, "The Oxford University Press Aviation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        aviationCourses.add(new CourseItem("c_aviation_pilots", "English for Pilots", "0 / 60 Lessons", 60, 0, "The Oxford University Press Aviation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("The Oxford University Press Aviation Series", aviationCourses));
 
         // 5. English Exam Preparation Series
         List<CourseItem> examCourses = new ArrayList<>();
-        examCourses.add(new CourseItem("c_toefl", "TOEFL by HarperCollins", "0 / 117 Lessons", 117, 0, "English Exam Preparation Series"));
-        examCourses.add(new CourseItem("c_toeic", "TOEIC by HarperCollins", "0 / 133 Lessons", 133, 0, "English Exam Preparation Series"));
-        examCourses.add(new CourseItem("c_sat", "SAT English", "0 / 100 Lessons", 100, 0, "English Exam Preparation Series"));
-        examCourses.add(new CourseItem("c_gre", "GRE Vocabulary", "0 / 90 Lessons", 90, 0, "English Exam Preparation Series"));
+        examCourses.add(new CourseItem("c_toefl", "TOEFL by HarperCollins", "0 / 117 Lessons", 117, 0, "English Exam Preparation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        examCourses.add(new CourseItem("c_toeic", "TOEIC by HarperCollins", "0 / 133 Lessons", 133, 0, "English Exam Preparation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        examCourses.add(new CourseItem("c_sat", "SAT English", "0 / 100 Lessons", 100, 0, "English Exam Preparation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        examCourses.add(new CourseItem("c_gre", "GRE Vocabulary", "0 / 90 Lessons", 90, 0, "English Exam Preparation Series", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("English Exam Preparation Series", examCourses));
 
         // 6. U.S. Citizenship
         List<CourseItem> usCourses = new ArrayList<>();
-        usCourses.add(new CourseItem("c_us_citizenship", "US Citizenship", "0 / 32 Lessons", 32, 0, "U.S. Citizenship"));
+        usCourses.add(new CourseItem("c_us_citizenship", "US Citizenship", "0 / 32 Lessons", 32, 0, "U.S. Citizenship", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("U.S. Citizenship", usCourses));
 
         // 7. Business Result
         List<CourseItem> bizCourses = new ArrayList<>();
-        bizCourses.add(new CourseItem("c_biz_elem", "Business Result Elementary", "0 / 50 Lessons", 50, 0, "Business Result"));
-        bizCourses.add(new CourseItem("c_biz_pre", "Business Result Pre-Intermediate", "0 / 55 Lessons", 55, 0, "Business Result"));
-        bizCourses.add(new CourseItem("c_biz_inter", "Business Result Intermediate", "0 / 60 Lessons", 60, 0, "Business Result"));
-        bizCourses.add(new CourseItem("c_biz_upper", "Business Result Upper-Intermediate", "0 / 65 Lessons", 65, 0, "Business Result"));
-        bizCourses.add(new CourseItem("c_biz_adv", "Business Result Advanced", "0 / 70 Lessons", 70, 0, "Business Result"));
-        bizCourses.add(new CourseItem("c_biz_meet", "Business English for Meetings", "0 / 40 Lessons", 40, 0, "Business Result"));
+        bizCourses.add(new CourseItem("c_biz_elem", "Business Result Elementary", "0 / 50 Lessons", 50, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        bizCourses.add(new CourseItem("c_biz_pre", "Business Result Pre-Intermediate", "0 / 55 Lessons", 55, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        bizCourses.add(new CourseItem("c_biz_inter", "Business Result Intermediate", "0 / 60 Lessons", 60, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        bizCourses.add(new CourseItem("c_biz_upper", "Business Result Upper-Intermediate", "0 / 65 Lessons", 65, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        bizCourses.add(new CourseItem("c_biz_adv", "Business Result Advanced", "0 / 70 Lessons", 70, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
+        bizCourses.add(new CourseItem("c_biz_meet", "Business English for Meetings", "0 / 40 Lessons", 40, 0, "Business Result", COURSE_IMAGE_POOL[imageIndex++ % COURSE_IMAGE_POOL.length]));
         sections.add(new CourseSection("Business Result", bizCourses));
 
         // Units for EIKEN (6 units)
@@ -329,23 +358,23 @@ public class CourseDataRepository {
 
     public String getUnitObjective(String unitTitle) {
         if (unitTitle.contains("Global cuisine") || unitTitle.contains("food") || unitTitle.contains("Food")) {
-            return "✅ Discuss food and eating habits";
+            return "Discuss food and eating habits";
         } else if (unitTitle.contains("Day-to-day") || unitTitle.contains("life")) {
-            return "✅ Describe your daily schedule and personal routines confidently";
+            return "Describe your daily schedule and personal routines confidently";
         } else if (unitTitle.contains("Entertainment")) {
-            return "✅ Talk about favorite movies, music genres, and hobbies";
+            return "Talk about favorite movies, music genres, and hobbies";
         } else if (unitTitle.contains("Work") || unitTitle.contains("studies")) {
-            return "✅ Explain your job role, academic subjects, and career goals";
+            return "Explain your job role, academic subjects, and career goals";
         } else if (unitTitle.contains("Financial")) {
-            return "✅ Express opinions on budgeting, savings, and shopping expenses";
+            return "Express opinions on budgeting, savings, and shopping expenses";
         } else if (unitTitle.contains("Volunteering")) {
-            return "✅ Discuss community projects, teamwork, and social causes";
+            return "Discuss community projects, teamwork, and social causes";
         } else if (unitTitle.contains("Listening")) {
-            return "✅ Master key listening cues, dictation, and accent recognition";
+            return "Master key listening cues, dictation, and accent recognition";
         } else if (unitTitle.contains("Speaking")) {
-            return "✅ Deliver fluent 2-minute answers with Band 7+ vocabulary";
+            return "Deliver fluent 2-minute answers with Band 7+ vocabulary";
         }
-        return "✅ Master core communication skills and key vocabulary";
+        return "Master core communication skills and key vocabulary";
     }
 
     public CourseItem getCourseById(String id) {

@@ -2,7 +2,6 @@ package com.example.speakmate.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -32,8 +31,6 @@ public class CourseUnitsActivity extends AppCompatActivity {
         }
 
         binding.btnBack.setOnClickListener(v -> finish());
-        binding.btnUpgradeNow.setOnClickListener(v ->
-                Toast.makeText(this, "Upgrade to SpeakMate Premium!", Toast.LENGTH_SHORT).show());
 
         List<CourseDataRepository.CourseUnit> units = CourseDataRepository.getInstance().getUnitsForCourse(courseId);
         CourseUnitAdapter adapter = new CourseUnitAdapter(units, unit -> {

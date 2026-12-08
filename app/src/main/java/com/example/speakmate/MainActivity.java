@@ -11,11 +11,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.speakmate.databinding.ActivityMainBinding;
-import com.example.speakmate.ui.DictionaryActivity;
 import com.example.speakmate.ui.GrammarMasteryActivity;
 import com.example.speakmate.ui.LoginActivity;
-import com.example.speakmate.ui.ShadowingActivity;
-import com.example.speakmate.ui.ShortVideosActivity;
 import com.example.speakmate.ui.SoundPracticeActivity;
 import com.example.speakmate.ui.SpeechAnalyzerActivity;
 import com.example.speakmate.ui.UnitPreviewActivity;

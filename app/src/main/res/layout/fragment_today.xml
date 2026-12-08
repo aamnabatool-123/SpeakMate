@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/bg_dark_main_gradient">
+    android:background="#0F0F1A">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,69 +12,198 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Top Bar: "Today" on left, Streak, Gems, Trophy on right -->
+        <!-- Top Profile Header Bar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingBottom="12dp">
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Today"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:textColor="@color/cyan_glow"
-                android:textStyle="bold" />
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivUserProfile"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/grid1"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+                app:strokeColor="@color/cyan_glow"
+                app:strokeWidth="2dp" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:id="@+id/tvStreakHeader"
+                    android:id="@+id/tvUserWelcome"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🔥 7"
-                    android:textColor="@color/score_green"
-                    android:textSize="14sp"
+                    android:text="Welcome back! Keep your speaking momentum going."
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/text_primary"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvGemsHeader"
+                    android:id="@+id/tvCefrLevel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="💎 450"
-                    android:textColor="@color/cyan_glow"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTrophyHeader"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:text="🏆 1250"
-                    android:textColor="@color/purple_glow"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="2dp"
+                    android:text="B1 Intermediate Learner"
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/cyan_glow" />
             </LinearLayout>
+
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvUserWelcome"
-            android:layout_width="wrap_content"
+        <!-- Streak / XP Stats Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Welcome back! Keep your speaking momentum going."
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="@color/text_secondary" />
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@color/bg_dark_card"
+            app:cardCornerRadius="16dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="@color/bg_dark_card_stroke">
 
-        <!-- 7 Day Circles Tracker (Sat, Sun, Mon, Tue, Wed, Thu, Fri) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp">
+
+                <!-- Streak Item -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_flame"
+                        app:tint="@color/discover_orange_btn" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvStreakVal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="5 Days"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Streak"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="28dp"
+                    android:background="@color/bg_dark_card_stroke" />
+
+                <!-- Gems Item -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_gem"
+                        app:tint="@color/cyan_glow" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvGemsVal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="120"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gems"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="28dp"
+                    android:background="@color/bg_dark_card_stroke" />
+
+                <!-- XP Item -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_trophy"
+                        app:tint="@color/score_green" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvXpVal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="450 XP"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Points"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 7-Day Speaking Circles Card -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -87,37 +216,213 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:padding="16dp">
 
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sat" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="✓" android:textColor="@color/black" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sun" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="✓" android:textColor="@color/black" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mon" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="✓" android:textColor="@color/black" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tue" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="✓" android:textColor="@color/black" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wed" android:textColor="@color/text_secondary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="✓" android:textColor="@color/black" android:textStyle="bold" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thu" android:textColor="@color/cyan_glow" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="🔥" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_selected"/>
-                </LinearLayout>
-                <LinearLayout android:orientation="vertical" android:gravity="center" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fri" android:textColor="@color/text_tertiary" android:textSize="12sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="28dp" android:layout_height="28dp" android:text="•" android:textColor="@color/text_tertiary" android:gravity="center" android:layout_marginTop="6dp" android:background="@drawable/bg_pill_unselected"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Weekly Goal &amp; Speaking Target"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Practice daily to maintain your speaking streak."
+                    android:textAppearance="?attr/textAppearanceBodySmall"
+                    android:textColor="@color/text_secondary" />
+
+                <!-- 7 Day Circles Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <!-- Mon -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_skill_circle_blue"
+                            android:gravity="center"
+                            android:text="✓"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="M"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Tue -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_skill_circle_blue"
+                            android:gravity="center"
+                            android:text="✓"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="T"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Wed -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_skill_circle_blue"
+                            android:gravity="center"
+                            android:text="✓"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="W"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Thu -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_skill_circle_green"
+                            android:gravity="center"
+                            android:text="✓"
+                            android:textColor="@color/white"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="T"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/cyan_glow"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Fri -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_btn_secondary_slate"
+                            android:gravity="center"
+                            android:text="•"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="F"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Sat -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_btn_secondary_slate"
+                            android:gravity="center"
+                            android:text="•"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="S"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <!-- Sun -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:background="@drawable/bg_btn_secondary_slate"
+                            android:gravity="center"
+                            android:text="•"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="S"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
+
                 </LinearLayout>
 
             </LinearLayout>
@@ -127,13 +432,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Today's Tasks"
+            android:layout_marginTop="24dp"
+            android:text="Today's Recommended Tasks"
             android:textAppearance="?attr/textAppearanceTitleLarge"
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
-        <!-- Task Row 1: Practice Sounds -->
+        <!-- Task 1: Practice Sounds -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTaskPracticeSounds"
             android:layout_width="match_parent"
@@ -151,16 +456,25 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_skill_circle_blue"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_mouth"
+                    app:tint="@color/white" />
+
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Practice /æ/ /ɛ/ /eɪ/ sounds"
+                        android:text="Practice Core Sounds"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold" />
@@ -169,30 +483,32 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Master phoneme drills &amp; minimal pairs"
+                        android:text="Master difficult vowel &amp; consonant pairs."
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/text_secondary" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTaskPracticeSounds"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:backgroundTint="@null"
-                    android:background="@drawable/bg_btn_primary_gradient"
-                    android:text="Start ▶"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp" />
+                    android:layout_height="36dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="0dp"
+                    android:text="Start"
+                    android:textColor="@color/cyan_glow"
+                    android:textSize="12sp"
+                    app:strokeColor="@color/cyan_glow" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Task Row 2: Finish 3 lessons on Learn -->
+        <!-- Task 2: Finish 3 lessons on Learn -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTaskFinishLessons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             app:cardBackgroundColor="@color/bg_dark_card"
             app:cardCornerRadius="16dp"
             app:strokeWidth="1.5dp"
@@ -205,16 +521,25 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_skill_circle_green"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_graduation_cap"
+                    app:tint="@color/white" />
+
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Finish 3 lessons on Learn"
+                        android:text="Complete 3 Lessons"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold" />
@@ -232,22 +557,24 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTaskGoToLearn"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:backgroundTint="@null"
-                    android:background="@drawable/bg_btn_primary_gradient"
-                    android:text="Go ▶"
+                    android:layout_height="36dp"
+                    android:backgroundTint="@color/score_green"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="0dp"
+                    android:text="Go"
                     android:textColor="@color/white"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp" />
+                    android:textSize="12sp"
+                    app:cornerRadius="10dp" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Task Row 3: Practice your grammar -->
+        <!-- Task 3: Practice Grammar -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTaskGrammar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             app:cardBackgroundColor="@color/bg_dark_card"
             app:cardCornerRadius="16dp"
             app:strokeWidth="1.5dp"
@@ -260,16 +587,25 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_skill_circle_orange"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_book"
+                    app:tint="@color/white" />
+
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Practice your grammar"
+                        android:text="Grammar Mastery"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/text_primary"
                         android:textStyle="bold" />
@@ -278,93 +614,23 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Master tense slips, articles &amp; conditionals"
+                        android:text="Fix common 'Don't Say vs Say' errors."
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="@color/text_secondary" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTaskGrammar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:backgroundTint="@null"
-                    android:background="@drawable/bg_btn_primary_gradient"
-                    android:text="Start ▶"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:layout_height="36dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="0dp"
+                    android:text="Practice"
+                    android:textColor="@color/discover_orange_btn"
+                    android:textSize="12sp"
+                    app:strokeColor="@color/discover_orange_btn" />
 
-        <!-- Your Journey Card -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Your Journey"
-            android:textAppearance="?attr/textAppearanceTitleLarge"
-            android:textColor="@color/text_primary"
-            android:textStyle="bold" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvCefrLevel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="C1 Advanced Learner"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/cyan_glow"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_badge_fluent"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:text="C1 → C2"
-                        android:textColor="@color/badge_text_fluent"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <ProgressBar
-                    style="@android:style/Widget.ProgressBar.Horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="12dp"
-                    android:max="100"
-                    android:progress="78"
-                    android:progressDrawable="@drawable/bg_top_progress_fill" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="78% progress towards C2 Master Fluency level"
-                    android:textAppearance="?attr/textAppearanceBodySmall"
-                    android:textColor="@color/text_secondary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -396,13 +662,13 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_pill_selected"
-                    android:gravity="center"
-                    android:text="🎙️"
-                    android:textSize="18sp" />
+                    android:padding="8dp"
+                    android:src="@drawable/ic_mic"
+                    app:tint="@color/white" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -456,13 +722,13 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_pill_selected"
-                    android:gravity="center"
-                    android:text="🎵"
-                    android:textSize="18sp" />
+                    android:padding="8dp"
+                    android:src="@drawable/ic_speaker"
+                    app:tint="@color/white" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -498,165 +764,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- AI Tool 3: Short Videos (BETA) -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardToolShortVideos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="@drawable/bg_pill_selected"
-                    android:gravity="center"
-                    android:text="🎬"
-                    android:textSize="18sp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Short Videos"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textColor="@color/text_primary"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_pill_selected"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="2dp"
-                            android:text="BETA"
-                            android:textColor="@color/cyan_glow"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Watch short videos and say the phrase back"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="@color/text_secondary" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="@color/cyan_glow"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- AI Tool 4: Shadowing (BETA) -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardToolShadowing"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="@drawable/bg_pill_selected"
-                    android:gravity="center"
-                    android:text="🎧"
-                    android:textSize="18sp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Shadowing"
-                            android:textAppearance="?attr/textAppearanceTitleMedium"
-                            android:textColor="@color/text_primary"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_pill_selected"
-                            android:paddingHorizontal="6dp"
-                            android:paddingVertical="2dp"
-                            android:text="BETA"
-                            android:textColor="@color/cyan_glow"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Shadow native speech for instant feedback"
-                        android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="@color/text_secondary" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="@color/cyan_glow"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- AI Tool 5: Dictionary -->
+        <!-- AI Tool 3: Dictionary -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardToolDictionary"
             android:layout_width="match_parent"
@@ -675,13 +783,13 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_pill_selected"
-                    android:gravity="center"
-                    android:text="📖"
-                    android:textSize="18sp" />
+                    android:padding="8dp"
+                    android:src="@drawable/ic_book"
+                    app:tint="@color/white" />
 
                 <LinearLayout
                     android:layout_width="0dp"

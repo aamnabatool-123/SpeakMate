@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/bg_dark_main_gradient">
+    android:background="#0F0F1A">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,225 +12,565 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Top Bar with Back Arrow -->
-        <LinearLayout
+        <!-- Top Bar -->
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="12dp">
+            android:layout_marginBottom="16dp">
 
             <ImageButton
                 android:id="@+id/btnBack"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Back"
-                android:src="@drawable/ic_launcher_foreground"
-                app:tint="@color/cyan_glow" />
+                android:src="@drawable/ic_back"
+                app:tint="@color/white" />
+
+            <!-- Center Badge -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:background="@drawable/bg_pill_selected"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="6dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:src="@drawable/ic_sparkles"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="AI Magic"
+                    android:textColor="@color/white"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/btnSkip"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="Voice Modulation &amp; Pitch Coach"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textColor="@color/cyan_glow"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:padding="8dp"
+                android:text="Skip"
+                android:textColor="#94A3B8"
+                android:textSize="15sp"
                 android:textStyle="bold" />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <!-- Modulation Controls Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Main Title & Subtitle -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="20dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hear Your "
+                    android:textColor="@color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Future Voice"
+                    android:textColor="#3B82F6"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="This is how you could sound with ELSA"
+                android:textColor="#94A3B8"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Step 1 Card: Record Your Current Voice -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStep1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#1E1E2E"
+            app:cardCornerRadius="16dp"
             app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
+            app:strokeColor="#2A2A3E">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="1. Speech Rate / Pacing"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:textColor="@color/text_primary"
+                    android:text="1 Record Your Current Voice"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <!-- Pacing Pills -->
+                <!-- Mode Tabs -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/btnPacingSlow"
+                        android:id="@+id/btnTabRead"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_pill_unselected"
+                        android:background="@drawable/bg_pill_selected_white"
                         android:gravity="center"
                         android:paddingVertical="8dp"
-                        android:text="0.65x Slow 🐢"
-                        android:textColor="@color/text_primary" />
-
-                    <TextView
-                        android:id="@+id/btnPacingNormal"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_pill_selected"
-                        android:gravity="center"
-                        android:paddingVertical="8dp"
-                        android:text="1.0x Normal"
+                        android:text="Read This Text"
                         android:textColor="@color/white"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/btnPacingFast"
+                        android:id="@+id/btnTabSpeak"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_pill_unselected"
+                        android:background="@drawable/bg_pill_unselected_dark"
                         android:gravity="center"
                         android:paddingVertical="8dp"
-                        android:text="1.2x Fast ⚡"
-                        android:textColor="@color/text_primary" />
+                        android:text="Speak Freely"
+                        android:textColor="#94A3B8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="2. Voice Pitch &amp; Tone"
-                    android:textAppearance="?attr/textAppearanceTitleSmall"
-                    android:textColor="@color/text_primary"
-                    android:textStyle="bold" />
-
-                <!-- Pitch Pills -->
+                <!-- Mode 1: Read This Text Container -->
                 <LinearLayout
+                    android:id="@+id/layoutReadMode"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/btnPitchLow"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_pill_unselected"
-                        android:gravity="center"
-                        android:paddingVertical="8dp"
-                        android:text="Low Tone"
-                        android:textColor="@color/text_primary" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/btnPitchNatural"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_pill_selected"
-                        android:gravity="center"
-                        android:paddingVertical="8dp"
-                        android:text="Natural"
-                        android:textColor="@color/white"
-                        android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_mic"
+                            app:tint="#3B82F6" />
 
-                    <TextView
-                        android:id="@+id/btnPitchHigh"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_pill_unselected"
-                        android:gravity="center"
-                        android:paddingVertical="8dp"
-                        android:text="High Tone"
-                        android:textColor="@color/text_primary" />
-                </LinearLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="Record this"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnListenModulatedSample"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="20dp"
-                    android:text="🔊 Play Modulated Sample Audio"
-                    android:textColor="@color/cyan_glow"
-                    app:strokeColor="@color/cyan_glow" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilModulationSpeech"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:hint="Type or record response to evaluate pacing &amp; pitch"
-                    app:boxBackgroundColor="@color/bg_dark_card"
-                    app:boxBackgroundMode="outline"
-                    app:boxStrokeColor="@color/cyan_glow"
-                    app:hintTextColor="@color/cyan_glow">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etModulationSpeech"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="textLongMessage|textMultiLine"
-                        android:maxLines="4"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_btn_secondary_slate"
+                        android:orientation="vertical"
+                        android:padding="14dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnEvaluateModulation"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="16dp"
-                    android:backgroundTint="@null"
-                    android:background="@drawable/bg_btn_primary_gradient"
-                    android:text="Evaluate Modulation &amp; Flow"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp" />
+                        <TextView
+                            android:id="@+id/tvReadTextPrompt"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingExtra="4dp"
+                            android:text="With ELSA, I can learn English and speak confidently with my own voice. It will be a great adventure. I'm ready to improve how I communicate with other people."
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
 
-                <!-- Result Layout -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnNextText"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_marginTop="8dp"
+                            android:text="Next Text"
+                            android:textColor="#3B82F6"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Mode 2: Speak Freely Container -->
                 <LinearLayout
-                    android:id="@+id/layoutModulationResult"
+                    android:id="@+id/layoutSpeakMode"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="vertical"
                     android:visibility="gone">
 
-                    <TextView
-                        android:id="@+id/tvModulationScore"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Modulation Score: 92% (Fluent Flow)"
-                        android:textAppearance="?attr/textAppearanceTitleMedium"
-                        android:textColor="@color/score_green"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_mic"
+                            app:tint="#3B82F6" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="Or say anything you'd like!"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_btn_secondary_slate"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:id="@+id/tvSpeakPrompt"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:lineSpacingExtra="4dp"
+                            android:text="Speak freely about why you want to learn English."
+                            android:textColor="@color/white"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Step 1 Progress Bar (when active/completed) -->
+                <ProgressBar
+                    android:id="@+id/progressStep1"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="12dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="#3B82F6"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Step 2 Card: Hear Your Future Voice -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardStep2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#1E1E2E"
+            app:cardCornerRadius="16dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="#2A2A3E">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2 Hear Your Future Voice"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <!-- STATE A: Waiting / Recording Flow -->
+                <LinearLayout
+                    android:id="@+id/layoutStep2Recording"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/tvWaitingPrompt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="Waiting for you to read aloud the paragraph"
+                        android:textColor="#94A3B8"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Tap to Speak"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!-- Large Blue Mic Button -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/btnMicRecord"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginTop="12dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:cardBackgroundColor="#3B82F6"
+                        app:cardCornerRadius="36dp"
+                        app:cardElevation="6dp"
+                        app:strokeWidth="0dp">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <ImageView
+                                android:id="@+id/ivMicIcon"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_mic"
+                                app:tint="@color/white" />
+                        </FrameLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/tvRecordingTimer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="00:00"
+                        android:textColor="#3B82F6"
+                        android:textSize="20sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvModulationFeedback"
+                        android:id="@+id/tvSpeakDurationHint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Excellent pacing and vocal modulation. Clear intonation."
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="@color/text_primary" />
+                        android:layout_marginTop="4dp"
+                        android:text="Speak for at least 10 seconds"
+                        android:textColor="#94A3B8"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- STATE B: Generating State -->
+                <LinearLayout
+                    android:id="@+id/layoutStep2Generating"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="16dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Generating Future Voice"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="This might take a few seconds"
+                        android:textColor="#94A3B8"
+                        android:textSize="14sp" />
+
+                    <!-- Pills -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_selected"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="More Confident"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_pill_selected"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="Better Pronunciation"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progressGenerating"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="20dp"
+                        android:indeterminate="true"
+                        android:indeterminateTint="#3B82F6" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRetryGenerating"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Retry"
+                        android:textColor="#3B82F6"
+                        app:strokeColor="#3B82F6"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+
+                <!-- STATE C: Result Screen -->
+                <LinearLayout
+                    android:id="@+id/layoutStep2Result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="That's your future voice!"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="This is what you'll sound like with ELSA"
+                        android:textColor="#94A3B8"
+                        android:textSize="14sp" />
+
+                    <!-- Pills -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_selected"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="More Confident"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_pill_selected"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="Better Pronunciation"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Play Future Voice Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPlayFutureVoice"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="20dp"
+                        android:backgroundTint="#3B82F6"
+                        android:text="Your Future Voice"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:icon="@drawable/ic_play"
+                        app:iconTint="@color/white"
+                        app:cornerRadius="14dp" />
+
+                    <!-- Play Current Voice Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPlayCurrentVoice"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="#182238"
+                        android:text="Your Current Voice"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_play"
+                        app:iconTint="@color/white"
+                        app:strokeColor="#2A2A3E"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp" />
+
+                    <!-- Go Back to Home Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGoHome"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="16dp"
+                        android:backgroundTint="#3B82F6"
+                        android:text="Go Back to Home"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="14dp" />
+
                 </LinearLayout>
 
             </LinearLayout>

@@ -40,6 +40,8 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
         holder.binding.tvLessonsCount.setText(item.getTotalLessonsText());
         holder.binding.progressCourse.setProgress(item.getCompletedLessons());
 
+        holder.binding.imgCourseIcon.setImageResource(item.getImageRes());
+
         holder.itemView.setOnClickListener(v -> listener.onCourseClick(item));
     }
 

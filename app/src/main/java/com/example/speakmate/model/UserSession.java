@@ -47,12 +47,12 @@ public class UserSession {
         this.userEmail = prefs.getString(KEY_USER_EMAIL, "guest@speakmate.app");
         this.userPhoto = prefs.getString(KEY_USER_PHOTO, "");
         this.cefrLevel = prefs.getString(KEY_CEFR_LEVEL, "A1");
-        this.points = prefs.getInt(KEY_POINTS, 26);
+        this.points = prefs.getInt(KEY_POINTS, 0);
         this.rank = prefs.getString(KEY_RANK, "10000+");
-        this.gems = prefs.getInt(KEY_GEMS, 10);
-        this.streak = prefs.getInt(KEY_STREAK, 1);
-        this.words = prefs.getInt(KEY_WORDS, 5);
-        this.lessonsCompleted = prefs.getInt(KEY_LESSONS, 2);
+        this.gems = prefs.getInt(KEY_GEMS, 0);
+        this.streak = prefs.getInt(KEY_STREAK, 0);
+        this.words = prefs.getInt(KEY_WORDS, 0);
+        this.lessonsCompleted = prefs.getInt(KEY_LESSONS, 0);
     }
 
     public void save() {

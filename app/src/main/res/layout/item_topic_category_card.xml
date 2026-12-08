@@ -9,8 +9,21 @@
     <!-- Top Image / Header -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="90dp"
-        android:background="@drawable/bg_banner_gradient">
+        android:layout_height="90dp">
+
+        <ImageView
+            android:id="@+id/imgCategoryIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Category Banner"
+            android:scaleType="centerCrop"
+            android:src="@drawable/grid1" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/bg_bottom_gradient_fade" />
 
         <TextView
             android:id="@+id/tvNewBadge"
@@ -27,13 +40,6 @@
             android:textSize="10sp"
             android:textStyle="bold"
             android:visibility="gone" />
-
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_centerInParent="true"
-            android:contentDescription="Category Icon"
-            android:src="@drawable/ic_chat" />
 
     </RelativeLayout>
 

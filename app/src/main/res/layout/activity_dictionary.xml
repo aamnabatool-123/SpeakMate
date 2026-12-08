@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/bg_dark_main_gradient">
+    android:background="#0F0F1A">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,151 +12,408 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Top Bar with Back Arrow -->
-        <LinearLayout
+        <!-- Top Bar -->
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="12dp">
+            android:layout_marginBottom="16dp">
 
             <ImageButton
                 android:id="@+id/btnBack"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Back"
-                android:src="@drawable/ic_launcher_foreground"
-                app:tint="@color/cyan_glow" />
+                android:src="@drawable/ic_back"
+                app:tint="@color/white" />
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="Dictionary &amp; Pronunciation"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textColor="@color/cyan_glow"
+                android:layout_centerInParent="true"
+                android:text="Dictionary"
+                android:textColor="@color/white"
+                android:textSize="20sp"
                 android:textStyle="bold" />
+        </RelativeLayout>
 
+        <!-- Search Bar (12dp rounded outline box) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#1E1E2E"
+            app:cardCornerRadius="12dp"
+            app:strokeWidth="1.5dp"
+            app:strokeColor="#2A2A3E">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="#94A3B8" />
+
+                <EditText
+                    android:id="@+id/etDictionarySearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search a word, phrase"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="#94A3B8"
+                    android:textSize="15sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressSearch"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="#3B82F6"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/btnClearSearch"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Clear"
+                    android:src="@drawable/ic_close"
+                    android:visibility="gone"
+                    app:tint="#94A3B8" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Empty Canvas State (shown when search is empty) -->
+        <LinearLayout
+            android:id="@+id/layoutEmptyCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="40dp"
+            android:visibility="visible">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/ic_search"
+                app:tint="#2A2A3E" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Search any word or phrase to practice"
+                android:textColor="#94A3B8"
+                android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- Search Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Result Container (hidden when search is empty) -->
+        <LinearLayout
+            android:id="@+id/layoutResultContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="20dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
+            android:orientation="vertical"
+            android:visibility="gone">
 
-            <LinearLayout
+            <!-- Word Card (White #FFFFFF, 20dp rounded corners) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardWordResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp"
+                app:strokeWidth="0dp">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilDictionarySearch"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Search any word or phrase..."
-                    app:boxBackgroundColor="@color/bg_dark_card"
-                    app:boxBackgroundMode="outline"
-                    app:boxStrokeColor="@color/cyan_glow"
-                    app:hintTextColor="@color/cyan_glow">
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etDictionarySearch"
+                    <!-- Header Row: Title + Score Badge -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tvWordTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_toStartOf="@id/tvScoreBadge"
+                            android:text="Hello"
+                            android:textColor="#0F172A"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvScoreBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/bg_pill_selected"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:text="98%"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:id="@+id/tvPhonetic"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="/həˈloʊ/"
+                        android:textColor="#64748B"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvUrduTranslation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="اردو: سلام / ہیلو"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDefinition"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="10dp"
+                        android:text="An expression of greeting or acknowledgment."
+                        android:textColor="#334155"
+                        android:textSize="14sp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSearchDictionary"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="16dp"
-                    android:backgroundTint="@null"
-                    android:background="@drawable/bg_btn_primary_gradient"
-                    android:text="Search Word / Phrase ▶"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp" />
+                    <TextView
+                        android:id="@+id/tvExample"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Example: Hello, how are you today?"
+                        android:textColor="#475569"
+                        android:textSize="13sp"
+                        android:textStyle="italic" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="#E2E8F0" />
 
-        <!-- Dictionary Definition Result Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardDictionaryResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="20dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/cyan_glow">
+                    <!-- 3 Action Icons Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
+                        <!-- Normal Speaker -->
+                        <LinearLayout
+                            android:id="@+id/btnNormalTts"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_speaker"
+                                app:tint="#3B82F6" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="Normal"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="24dp"
+                            android:background="#E2E8F0" />
+
+                        <!-- Slow Speaker -->
+                        <LinearLayout
+                            android:id="@+id/btnSlowTts"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_speaker_slow"
+                                app:tint="#3B82F6" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="Slow"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="24dp"
+                            android:background="#E2E8F0" />
+
+                        <!-- Bookmark Button -->
+                        <LinearLayout
+                            android:id="@+id/btnBookmark"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingVertical="8dp">
+
+                            <ImageView
+                                android:id="@+id/ivBookmarkIcon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@drawable/ic_bookmark"
+                                app:tint="#3B82F6" />
+
+                            <TextView
+                                android:id="@+id/tvBookmarkText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="Save"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Play User Recorded Voice Button (strictly separate from TTS buttons) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPlayUserVoice"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#182238"
+                android:text="Your Recorded Voice"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:visibility="gone"
+                app:icon="@drawable/ic_play"
+                app:iconTint="@color/white"
+                app:strokeColor="#2A2A3E"
+                app:strokeWidth="1dp"
+                app:cornerRadius="14dp" />
+
+            <!-- Tap to View Feedback Pill -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnViewFeedback"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#3B82F6"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="0dp"
+                android:text="Tap to view feedback"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:cornerRadius="19dp" />
+
+            <!-- Tap to Speak & Large Circular Blue Mic Button -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:paddingVertical="12dp">
 
                 <TextView
-                    android:id="@+id/tvWordTitle"
+                    android:id="@+id/tvTapToSpeakLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Articulation"
-                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                    android:textColor="@color/cyan_glow"
+                    android:text="Tap to Speak"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvPhonetic"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="/ɑːrˌtɪkjuˈleɪʃən/ • Noun"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/purple_glow" />
-
-                <TextView
-                    android:id="@+id/tvDefinition"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <!-- 72dp Blue Mic Button -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnMicRecord"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
                     android:layout_marginTop="12dp"
-                    android:text="Definition: The formation of clear and distinct sounds in speech."
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/text_primary" />
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#3B82F6"
+                    app:cardCornerRadius="36dp"
+                    app:cardElevation="6dp"
+                    app:strokeWidth="0dp">
 
-                <TextView
-                    android:id="@+id/tvExample"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Example: Clear articulation is essential for public speaking."
-                    android:textAppearance="?attr/textAppearanceBodySmall"
-                    android:textColor="@color/text_secondary" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnListenWord"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:text="🔊 Pronounce Word &amp; Practice"
-                    android:textColor="@color/cyan_glow"
-                    app:strokeColor="@color/cyan_glow" />
+                        <ImageView
+                            android:id="@+id/ivMicIcon"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_mic"
+                            app:tint="@color/white" />
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
 
     </LinearLayout>
 </ScrollView>

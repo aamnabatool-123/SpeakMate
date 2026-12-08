@@ -134,11 +134,8 @@ public class ProgressTracker {
 
     public static String getRank(Context context) {
         int points = getPoints(context);
-        if (points >= 1000) return "#1";
-        if (points >= 500) return "#10";
-        if (points >= 200) return "#50";
-        if (points >= 50) return "#500";
-        if (points > 0) return "#1200";
+        if (points >= 101) return "1000+";
+        if (points >= 51) return "5000+";
         return "10000+";
     }
 

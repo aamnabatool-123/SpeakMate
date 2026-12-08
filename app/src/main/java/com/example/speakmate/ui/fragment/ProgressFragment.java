@@ -1,34 +1,45 @@
 package com.example.speakmate.ui.fragment;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import com.example.speakmate.R;
 import com.example.speakmate.databinding.FragmentProgressBinding;
 import com.example.speakmate.model.UserSession;
-import com.example.speakmate.ui.DetailedScoresActivity;
-import com.example.speakmate.ui.FullHistoryActivity;
 import com.example.speakmate.ui.LoginActivity;
+import com.example.speakmate.ui.ProfileEditActivity;
 import com.example.speakmate.ui.SettingsActivity;
-import com.example.speakmate.ui.SpeechAnalyzerActivity;
-import com.example.speakmate.ui.dialog.BadgeDetailDialog;
-import com.example.speakmate.ui.dialog.EditProfileDialog;
 import com.example.speakmate.util.ProgressTracker;
 
-/**
- * Fragment displaying complete Progress screen with Profile, Achievements, and Leaderboard tabs,
- * stats row, speech analyzer, proficiency breakdown, activity stats, and lesson history.
- */
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
+
 public class ProgressFragment extends Fragment {
 
     private FragmentProgressBinding binding;
     private UserSession userSession;
+    private ActivityResultLauncher<Intent> galleryLauncher;
+    private ActivityResultLauncher<Intent> cameraLauncher;
 
     @Nullable
     @Override
@@ -42,9 +53,9 @@ public class ProgressFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         userSession = new UserSession(requireContext());
 
-        setupTabs();
-        loadUserData();
+        setupLaunchers();
         setupListeners();
+        loadUserData();
     }
 
     @Override
@@ -56,59 +67,67 @@ public class ProgressFragment extends Fragment {
         }
     }
 
-    private void setupTabs() {
-        binding.tabProfile.setOnClickListener(v -> selectTab(0));
-        binding.tabAchievements.setOnClickListener(v -> selectTab(1));
-        binding.tabLeaderboard.setOnClickListener(v -> selectTab(2));
+    private void setupLaunchers() {
+        galleryLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == android.app.Activity.RESULT_OK && result.getData() != null) {
+                        Uri uri = result.getData().getData();
+                        if (uri != null) {
+                            saveImageToInternalStorage(uri);
+                        }
+                    }
+                }
+        );
+
+        cameraLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == android.app.Activity.RESULT_OK && result.getData() != null) {
+                        Bundle extras = result.getData().getExtras();
+                        if (extras != null && extras.get("data") instanceof Bitmap) {
+                            Bitmap bitmap = (Bitmap) extras.get("data");
+                            saveBitmapToInternalStorage(bitmap);
+                        }
+                    }
+                }
+        );
     }
 
-    private void selectTab(int index) {
-        // Reset tabs appearance
-        binding.tabProfile.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_unselected);
-        binding.tabProfile.setTextColor(getResources().getColor(com.example.speakmate.R.color.discover_grey_text));
+    private void setupListeners() {
+        binding.btnSettings.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), SettingsActivity.class)));
 
-        binding.tabAchievements.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_unselected);
-        binding.tabAchievements.setTextColor(getResources().getColor(com.example.speakmate.R.color.discover_grey_text));
+        binding.btnEditProfile.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), ProfileEditActivity.class)));
 
-        binding.tabLeaderboard.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_unselected);
-        binding.tabLeaderboard.setTextColor(getResources().getColor(com.example.speakmate.R.color.discover_grey_text));
+        binding.containerAvatar.setOnClickListener(v -> showPhotoPickerBottomSheet());
 
-        binding.containerProfile.setVisibility(View.GONE);
-        binding.containerAchievements.setVisibility(View.GONE);
-        binding.containerLeaderboard.setVisibility(View.GONE);
-
-        if (index == 0) {
-            binding.tabProfile.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_selected);
-            binding.tabProfile.setTextColor(getResources().getColor(com.example.speakmate.R.color.white));
-            binding.containerProfile.setVisibility(View.VISIBLE);
-        } else if (index == 1) {
-            binding.tabAchievements.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_selected);
-            binding.tabAchievements.setTextColor(getResources().getColor(com.example.speakmate.R.color.white));
-            binding.containerAchievements.setVisibility(View.VISIBLE);
-        } else {
-            binding.tabLeaderboard.setBackgroundResource(com.example.speakmate.R.drawable.bg_pill_selected);
-            binding.tabLeaderboard.setTextColor(getResources().getColor(com.example.speakmate.R.color.white));
-            binding.containerLeaderboard.setVisibility(View.VISIBLE);
-        }
+        binding.btnSignupGuest.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), LoginActivity.class)));
     }
 
     private void loadUserData() {
         if (userSession.isGuest()) {
             binding.tvUserName.setText("Guest User");
             binding.tvUserSubtitle.setText("CEFR " + userSession.getCefrLevel() + " • Self Rated");
-            binding.btnProficiencyAction.setText("Sign up");
-            binding.tvStickyUserName.setText("Guest User");
+            binding.btnSignupGuest.setVisibility(View.VISIBLE);
         } else {
             binding.tvUserName.setText(userSession.getUserName());
             binding.tvUserSubtitle.setText("CEFR " + userSession.getCefrLevel() + " • Tested");
-            binding.btnProficiencyAction.setText("View Detailed Report ->");
-            binding.tvStickyUserName.setText(userSession.getUserName());
+            binding.btnSignupGuest.setVisibility(View.GONE);
+        }
+
+        if (userSession.getUserPhoto() != null && !userSession.getUserPhoto().isEmpty()) {
+            File file = new File(userSession.getUserPhoto());
+            if (file.exists()) {
+                binding.ivUserAvatar.setImageURI(Uri.fromFile(file));
+            }
         }
 
         int points = ProgressTracker.getPoints(requireContext());
         int gems = ProgressTracker.getGems(requireContext());
         int streak = ProgressTracker.getStreak(requireContext());
-        int words = ProgressTracker.getWords(requireContext());
         int lessons = ProgressTracker.getLessonsCompleted(requireContext());
         String learningTime = ProgressTracker.getLearningTimeString(requireContext());
         String rank = ProgressTracker.getRank(requireContext());
@@ -117,69 +136,117 @@ public class ProgressFragment extends Fragment {
         binding.tvRankValue.setText(rank);
         binding.tvGemsValue.setText(String.valueOf(gems));
         binding.tvStreakValue.setText(String.valueOf(streak));
-        binding.tvWordsValue.setText(String.valueOf(words));
 
         binding.tvLessonsCompletedValue.setText(String.valueOf(lessons));
         binding.tvLearningTimeValue.setText(learningTime);
-        binding.tvLeaderboardUserRank.setText("#" + rank);
-        binding.tvStickyUserPoints.setText(points + " Points");
+
+        // Proficiency scores
+        int pron = ProgressTracker.getSkillScore(requireContext(), "Pronunciation");
+        int voc = ProgressTracker.getSkillScore(requireContext(), "Vocabulary");
+        int flu = ProgressTracker.getSkillScore(requireContext(), "Fluency");
+        int gram = ProgressTracker.getSkillScore(requireContext(), "Grammar");
+        int into = ProgressTracker.getSkillScore(requireContext(), "Intonation");
+
+        binding.tvProfPronunciation.setText(pron >= 0 ? pron + "%" : "--");
+        binding.tvProfVocabulary.setText(voc >= 0 ? voc + "%" : "--");
+        binding.tvProfFluency.setText(flu >= 0 ? flu + "%" : "--");
+        binding.tvProfGrammar.setText(gram >= 0 ? gram + "%" : "--");
+        binding.tvProfIntonation.setText(into >= 0 ? into + "%" : "--");
+
+        populateLast7DaysChart();
     }
 
-    private void setupListeners() {
-        binding.btnSettings.setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), SettingsActivity.class));
-        });
+    private void populateLast7DaysChart() {
+        if (binding == null) return;
+        binding.containerLast7Days.removeAllViews();
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat dayFormat = new SimpleDateFormat("EEE", Locale.getDefault());
 
-        binding.btnEditProfile.setOnClickListener(v -> {
-            EditProfileDialog dialog = new EditProfileDialog();
-            dialog.setOnProfileUpdatedListener(() -> {
-                userSession.reload();
+        for (int i = 6; i >= 0; i--) {
+            Calendar c = (Calendar) cal.clone();
+            c.add(Calendar.DAY_OF_YEAR, -i);
+            String dayLabel = dayFormat.format(c.getTime());
+
+            LinearLayout col = new LinearLayout(requireContext());
+            col.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(android.view.Gravity.CENTER);
+
+            TextView tvDay = new TextView(requireContext());
+            tvDay.setText(dayLabel);
+            tvDay.setTextColor(getResources().getColor(R.color.discover_grey_text, null));
+            tvDay.setTextSize(11f);
+            tvDay.setGravity(android.view.Gravity.CENTER);
+
+            View bar = new View(requireContext());
+            bar.setBackgroundColor(getResources().getColor(R.color.discover_blue_btn, null));
+            LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(16, 40);
+            barParams.setMargins(0, 8, 0, 4);
+            bar.setLayoutParams(barParams);
+
+            col.addView(bar);
+            col.addView(tvDay);
+            binding.containerLast7Days.addView(col);
+        }
+    }
+
+    private void showPhotoPickerBottomSheet() {
+        String[] options = {"Camera", "Photo library", "Cancel"};
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Select Profile Photo")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        cameraLauncher.launch(intent);
+                    } else if (which == 1) {
+                        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                        intent.setType("image/*");
+                        galleryLauncher.launch(intent);
+                    } else {
+                        dialog.dismiss();
+                    }
+                })
+                .show();
+    }
+
+    private void saveImageToInternalStorage(Uri uri) {
+        try {
+            InputStream is = requireContext().getContentResolver().openInputStream(uri);
+            if (is != null) {
+                File file = new File(requireContext().getFilesDir(), "profile_avatar_" + System.currentTimeMillis() + ".jpg");
+                FileOutputStream fos = new FileOutputStream(file);
+                byte[] buf = new byte[1024];
+                int len;
+                while ((len = is.read(buf)) > 0) {
+                    fos.write(buf, 0, len);
+                }
+                fos.close();
+                is.close();
+
+                userSession.setUserPhoto(file.getAbsolutePath());
+                userSession.save();
                 loadUserData();
-            });
-            dialog.show(getParentFragmentManager(), "EditProfileDialog");
-        });
-
-        binding.cardSpeechAnalyzer.setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), SpeechAnalyzerActivity.class));
-        });
-
-        binding.btnProficiencyAction.setOnClickListener(v -> {
-            if (userSession.isGuest()) {
-                startActivity(new Intent(requireContext(), LoginActivity.class));
-            } else {
-                startActivity(new Intent(requireContext(), DetailedScoresActivity.class));
+                Toast.makeText(requireContext(), "Profile photo updated", Toast.LENGTH_SHORT).show();
             }
-        });
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Failed to load image", Toast.LENGTH_SHORT).show();
+        }
+    }
 
-        binding.tvSeeAllHistory.setOnClickListener(v -> {
-            startActivity(new Intent(requireContext(), FullHistoryActivity.class));
-        });
+    private void saveBitmapToInternalStorage(Bitmap bitmap) {
+        try {
+            File file = new File(requireContext().getFilesDir(), "profile_avatar_" + System.currentTimeMillis() + ".jpg");
+            FileOutputStream fos = new FileOutputStream(file);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+            fos.close();
 
-        // Achievement badges click listeners
-        binding.badgeFirstLesson.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("First Lesson", "Complete your first speaking or listening lesson", 100)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
-        binding.badge7DayStreak.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("7 Day Streak", "Maintain a daily learning streak for 7 consecutive days", 15)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
-        binding.badge100Points.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("100 Points", "Earn a total of 100 XP points across lessons", 26)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
-        binding.badge50Words.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("50 Words", "Learn and practice 50 vocabulary words", 10)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
-        binding.badgePronunciationPro.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("Pronunciation Pro", "Achieve 90%+ in Pronunciation across 5 speech evaluations", 40)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
-        binding.badgePerfectScore.setOnClickListener(v -> {
-            BadgeDetailDialog.newInstance("Perfect Score", "Get 100% score on any lesson evaluation", 0)
-                    .show(getParentFragmentManager(), "BadgeDialog");
-        });
+            userSession.setUserPhoto(file.getAbsolutePath());
+            userSession.save();
+            loadUserData();
+            Toast.makeText(requireContext(), "Profile photo updated", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Failed to save photo", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override

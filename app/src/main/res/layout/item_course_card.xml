@@ -6,20 +6,25 @@
     android:background="@drawable/bg_card_dark_16dp"
     android:orientation="vertical">
 
-    <!-- Top 110dp Image / Gradient Header -->
+    <!-- Top 110dp Image Header with Full Photo Banner -->
     <RelativeLayout
         android:id="@+id/layoutTopHeader"
         android:layout_width="match_parent"
-        android:layout_height="110dp"
-        android:background="@drawable/bg_banner_gradient">
+        android:layout_height="110dp">
 
         <ImageView
             android:id="@+id/imgCourseIcon"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_centerInParent="true"
-            android:contentDescription="Course Graphic"
-            android:src="@drawable/ic_graduation_cap" />
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Course Header Image"
+            android:scaleType="centerCrop"
+            android:src="@drawable/grid1" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/bg_bottom_gradient_fade" />
 
     </RelativeLayout>
 

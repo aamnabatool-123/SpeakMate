@@ -1,213 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="@drawable/bg_dark_main_gradient">
+    android:background="#0F0F1A"
+    android:orientation="vertical"
+    android:padding="20dp">
 
+    <!-- Top Bar -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:layout_toEndOf="@id/btnBack"
+            android:text="Speech Analyzer"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecordings"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="0dp"
+            android:text="Recordings"
+            android:textColor="#3B82F6"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:strokeColor="#3B82F6"
+            app:strokeWidth="1dp"
+            app:cornerRadius="10dp" />
+    </RelativeLayout>
+
+    <!-- Horizontal Carousel RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewCarousel"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp" />
+
+    <!-- Dots Indicator Container (6 cards) -->
+    <LinearLayout
+        android:id="@+id/layoutDots"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/dot0"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_active" />
+
+        <View
+            android:id="@+id/dot1"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_inactive" />
+
+        <View
+            android:id="@+id/dot2"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_inactive" />
+
+        <View
+            android:id="@+id/dot3"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_inactive" />
+
+        <View
+            android:id="@+id/dot4"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_inactive" />
+
+        <View
+            android:id="@+id/dot5"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/dot_indicator_inactive" />
+    </LinearLayout>
+
+    <!-- Hero Section -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_marginTop="8dp"
+        android:orientation="vertical">
 
-        <!-- Top Bar with Back Arrow -->
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingBottom="12dp">
+            android:text="Record yourself and know"
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-            <ImageButton
-                android:id="@+id/btnBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
-                android:src="@drawable/ic_launcher_foreground"
-                app:tint="@color/cyan_glow" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="Speech Analyzer &amp; Scoring"
-                android:textAppearance="?attr/textAppearanceTitleLarge"
-                android:textColor="@color/cyan_glow"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-        <!-- Prompt Card -->
-        <com.google.android.material.card.MaterialCardView
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
+            android:layout_marginTop="2dp"
+            android:text="how you sound"
+            android:textColor="#3B82F6"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvTopicTag"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_selected"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="4dp"
-                    android:text="TOPIC: DAILY ROUTINE"
-                    android:textAppearance="?attr/textAppearanceLabelMedium"
-                    android:textColor="@color/cyan_glow"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvPromptText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Describe your typical morning routine and what you usually do after waking up."
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/text_primary" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnListenPrompt"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="🔊 Listen Prompt"
-                    android:textColor="@color/cyan_glow"
-                    app:strokeColor="@color/cyan_glow" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Input Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Prepare for IELTS Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrepareIelts"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#1E1E2E"
+            android:text="Prepare for IELTS"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:strokeColor="#2A2A3E"
+            app:strokeWidth="1dp"
+            app:cornerRadius="14dp" />
+
+        <!-- Speak Freely Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSpeakFreely"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/bg_dark_card_stroke">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilUserResponse"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Type or record your spoken response here..."
-                    app:boxBackgroundColor="@color/bg_dark_card"
-                    app:boxBackgroundMode="outline"
-                    app:boxStrokeColor="@color/cyan_glow"
-                    app:hintTextColor="@color/cyan_glow">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etUserResponse"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textLongMessage|textMultiLine"
-                        android:maxLines="5"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnRecordMic"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="52dp"
-                        android:layout_weight="1"
-                        android:paddingHorizontal="2dp"
-                        android:text="🎙️ Record"
-                        android:textSize="12sp"
-                        android:textColor="@color/score_green"
-                        app:strokeColor="@color/score_green" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnEvaluate"
-                        android:layout_width="0dp"
-                        android:layout_height="52dp"
-                        android:layout_marginStart="8dp"
-                        android:layout_weight="1"
-                        android:backgroundTint="@null"
-                        android:background="@drawable/bg_btn_primary_gradient"
-                        android:paddingHorizontal="2dp"
-                        android:text="Evaluate"
-                        android:textSize="12sp"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        app:cornerRadius="14dp" />
-                </LinearLayout>
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Evaluation Results Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/bg_dark_card"
-            app:cardCornerRadius="16dp"
-            app:strokeWidth="1.5dp"
-            app:strokeColor="@color/score_green">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="✨ Evaluation Scorecard"
-                    android:textAppearance="?attr/textAppearanceTitleMedium"
-                    android:textColor="@color/score_green"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvOverallScore"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Overall Score: 88% (Fluent)"
-                    android:textAppearance="?attr/textAppearanceTitleLarge"
-                    android:textColor="@color/cyan_glow"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvDetailedFeedback"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Detailed feedback and breakdown..."
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/text_primary" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:backgroundTint="#3B82F6"
+            android:text="Speak Freely"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
-</ScrollView>
+
+</LinearLayout>

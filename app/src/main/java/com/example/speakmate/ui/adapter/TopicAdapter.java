@@ -7,12 +7,37 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.speakmate.R;
 import com.example.speakmate.databinding.ItemTopicCategoryCardBinding;
 import com.example.speakmate.repository.TopicDataRepository;
 
 import java.util.List;
 
 public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.ViewHolder> {
+
+    // Sequence using grid1-8, grid19-26, grid27, grid29, grid_27, grid_29, skipping grid9-18
+    private static final int[] TOPIC_IMAGES = new int[]{
+            R.drawable.grid27,
+            R.drawable.grid29,
+            R.drawable.grid_27,
+            R.drawable.grid_29,
+            R.drawable.grid1,
+            R.drawable.grid2,
+            R.drawable.grid3,
+            R.drawable.grid4,
+            R.drawable.grid5,
+            R.drawable.grid6,
+            R.drawable.grid7,
+            R.drawable.grid8,
+            R.drawable.grid19,
+            R.drawable.grid20,
+            R.drawable.grid21,
+            R.drawable.grid22,
+            R.drawable.grid23jpeg,
+            R.drawable.grid24,
+            R.drawable.grid25,
+            R.drawable.grid26
+    };
 
     public interface OnTopicClickListener {
         void onTopicClick(TopicDataRepository.TopicCategory category);
@@ -45,6 +70,9 @@ public class TopicAdapter extends RecyclerView.Adapter<TopicAdapter.ViewHolder> 
         } else {
             holder.binding.tvNewBadge.setVisibility(View.GONE);
         }
+
+        int imgRes = TOPIC_IMAGES[Math.abs(position % TOPIC_IMAGES.length)];
+        holder.binding.imgCategoryIcon.setImageResource(imgRes);
 
         holder.itemView.setOnClickListener(v -> listener.onTopicClick(cat));
     }
