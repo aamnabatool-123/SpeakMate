@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M32,2A30,30 0 1,0 62,32A30,30 0 0,0 32,2Z" />
+    <path
+        android:fillColor="#60A5FA"
+        android:pathData="M32,10A22,22 0 1,0 54,32A22,22 0 0,0 32,10Z" />
+    <!-- Eyes -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,26A6,6 0 1,0 34,26A6,6 0 0,0 22,26Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,26A6,6 0 1,0 50,26A6,6 0 0,0 38,26Z" />
+    <path
+        android:fillColor="#1E1B4B"
+        android:pathData="M26,26A3,3 0 1,0 32,26A3,3 0 0,0 26,26Z" />
+    <path
+        android:fillColor="#1E1B4B"
+        android:pathData="M42,26A3,3 0 1,0 48,26A3,3 0 0,0 42,26Z" />
+    <!-- Smile -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,40C24,45 28,48 32,48C36,48 40,45 40,40Z" />
+</vector>

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "202302941810",
+    "project_id": "speakmate-be2ed",
+    "storage_bucket": "speakmate-be2ed.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:202302941810:android:1e41e698fcfdcb4dcf70eb",
+        "android_client_info": {
+          "package_name": "com.example.speakmate"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "202302941810-6mkc6ra9gtv27bb6o64nhqfeq8en3gag.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.speakmate",
+            "certificate_hash": "84e7e9f887762d14ec4c94b567ce98bae50f4daf"
+          }
+        },
+        {
+          "client_id": "202302941810-rd3g9opf82clehmv0ppqdvm0ad69sq1c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrb5g6q8bKh4TsXpNnHxpNlOmIu36yTIc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "202302941810-rd3g9opf82clehmv0ppqdvm0ad69sq1c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
