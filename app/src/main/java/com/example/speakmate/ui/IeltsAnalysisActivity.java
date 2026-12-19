@@ -63,3 +63,5 @@ public class IeltsAnalysisActivity extends AppCompatActivity {
         binding.tvCoachInsight.setText("Your pronunciation is strong (" + pron + "%). Focus on expanding complex grammatical structures and reducing hesitation.");
     }
 }
+
+// Integrated for SpeakMate release v1.0
