@@ -82,3 +82,5 @@ public class CourseLessonAdapter extends RecyclerView.Adapter<CourseLessonAdapte
         }
     }
 }
+
+// Updated for SpeakMate modular release
