@@ -4,17 +4,23 @@ import android.content.Context;
 
 import com.example.speakmate.model.DatasetItem;
 import com.example.speakmate.model.SpeakingEvaluationResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.Date;
 import java.util.List;
 
 /**
  * Evaluates speech responses or lesson submissions using offline TFLite model or dataset/speakmate_dataset.csv records.
+ * Automatically saves evaluation results to Firestore under users/{userId}/evaluations when logged in.
  */
 public class DatasetEvaluator {
 
     public static SpeakingEvaluationResult evaluate(Context context, String prompt, String userResponse) {
-        return TfliteSpeechEvaluator.evaluate(context, prompt, userResponse);
+        SpeakingEvaluationResult result = TfliteSpeechEvaluator.evaluate(context, prompt, userResponse);
+        saveResultToFirestore(result);
+        return result;
     }
 
     public static SpeakingEvaluationResult evaluateFallback(Context context, String prompt, String userResponse) {
@@ -56,6 +62,7 @@ public class DatasetEvaluator {
                             bestMatch.getFeedbackSummary()
                     );
                     result.setTimestamp(new Date());
+                    saveResultToFirestore(result);
                     return result;
                 }
             }
@@ -79,6 +86,23 @@ public class DatasetEvaluator {
                 feedback
         );
         result.setTimestamp(new Date());
+        saveResultToFirestore(result);
         return result;
+    }
+
+    private static void saveResultToFirestore(SpeakingEvaluationResult result) {
+        try {
+            FirebaseAuth auth = FirebaseAuth.getInstance();
+            FirebaseUser user = auth.getCurrentUser();
+            if (user != null && result != null) {
+                result.setUserId(user.getUid());
+                FirebaseFirestore.getInstance()
+                        .collection("users")
+                        .document(user.getUid())
+                        .collection("evaluations")
+                        .document(result.getId())
+                        .set(result);
+            }
+        } catch (Exception ignored) {}
     }
 }
