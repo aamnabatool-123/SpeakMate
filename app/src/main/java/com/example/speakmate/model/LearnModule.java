@@ -92,3 +92,5 @@ public class LearnModule {
         this.emoji = emoji;
     }
 }
+
+// Updated for SpeakMate modular release
