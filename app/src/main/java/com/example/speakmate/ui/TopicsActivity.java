@@ -35,3 +35,5 @@ public class TopicsActivity extends AppCompatActivity {
         binding.rvTopicsGrid.setAdapter(adapter);
     }
 }
+
+// Integrated for SpeakMate release v1.0
