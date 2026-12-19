@@ -109,3 +109,5 @@ public class StudySet {
         this.likesCount = likesCount;
     }
 }
+
+// Updated for SpeakMate modular release
