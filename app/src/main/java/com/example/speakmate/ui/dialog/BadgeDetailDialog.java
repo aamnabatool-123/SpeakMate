@@ -55,3 +55,5 @@ public class BadgeDetailDialog extends DialogFragment {
         return builder.create();
     }
 }
+
+// Integrated for SpeakMate release v1.0
