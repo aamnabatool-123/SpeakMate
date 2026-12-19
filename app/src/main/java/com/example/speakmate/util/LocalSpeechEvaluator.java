@@ -145,3 +145,5 @@ public class LocalSpeechEvaluator {
         return result;
     }
 }
+
+// Updated for SpeakMate modular release
