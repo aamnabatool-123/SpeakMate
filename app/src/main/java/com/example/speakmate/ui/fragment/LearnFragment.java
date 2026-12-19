@@ -184,3 +184,5 @@ public class LearnFragment extends Fragment {
         binding = null;
     }
 }
+
+// Updated for SpeakMate modular release
