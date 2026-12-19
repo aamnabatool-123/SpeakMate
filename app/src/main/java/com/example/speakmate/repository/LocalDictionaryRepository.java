@@ -207,3 +207,5 @@ public class LocalDictionaryRepository {
         prefs.edit().putInt(KEY_SCORE_PREFIX + word.toLowerCase(Locale.ROOT), score).apply();
     }
 }
+
+// Updated for SpeakMate modular release
