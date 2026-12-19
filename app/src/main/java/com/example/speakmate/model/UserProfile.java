@@ -133,3 +133,5 @@ public class UserProfile {
         this.createdAt = createdAt;
     }
 }
+
+// Updated for SpeakMate modular release
