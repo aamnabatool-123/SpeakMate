@@ -91,3 +91,5 @@ public class StudySetDetailActivity extends AppCompatActivity {
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
