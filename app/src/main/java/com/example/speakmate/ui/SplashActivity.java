@@ -53,3 +53,5 @@ public class SplashActivity extends AppCompatActivity {
         binding = null;
     }
 }
+
+// Integrated for SpeakMate release v1.0
