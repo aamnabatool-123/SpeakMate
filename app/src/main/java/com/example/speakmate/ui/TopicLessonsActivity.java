@@ -45,3 +45,5 @@ public class TopicLessonsActivity extends AppCompatActivity {
         binding.rvLessons.setAdapter(adapter);
     }
 }
+
+// Integrated for SpeakMate release v1.0
