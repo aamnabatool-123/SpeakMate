@@ -35,3 +35,5 @@ public class AiChatMessage {
         return timestamp;
     }
 }
+
+// Updated for SpeakMate modular release
