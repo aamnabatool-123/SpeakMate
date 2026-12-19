@@ -129,3 +129,5 @@ public class SettingsActivity extends AppCompatActivity {
                 .show();
     }
 }
+
+// Integrated for SpeakMate release v1.0
