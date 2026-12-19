@@ -123,3 +123,5 @@ public class SpeakingEvaluationResult {
         this.timestamp = timestamp;
     }
 }
+
+// Updated for SpeakMate modular release
