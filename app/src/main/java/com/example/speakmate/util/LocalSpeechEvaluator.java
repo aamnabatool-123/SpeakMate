@@ -1,6 +1,9 @@
 package com.example.speakmate.util;
 
 import com.example.speakmate.model.SpeakingEvaluationResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.Arrays;
 import java.util.Date;
@@ -10,12 +13,13 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Fast, on-device local speech evaluator mapped to stepped score bands:
+ * Fast, on-device local speech evaluator calibrated with stepped score bands:
  * - 0 when no meaningful match / completely mismatched or empty
  * - 25 when only a small/minor part matches
  * - 50 when roughly half matches
  * - 75 when more than half matches (strong match, not exact)
  * - 100 when exact or near-exact match
+ * Automatically persists evaluations to Firestore under users/{userId}/evaluations when logged in.
  */
 public class LocalSpeechEvaluator {
 
@@ -88,7 +92,27 @@ public class LocalSpeechEvaluator {
                 feedback
         );
         result.setTimestamp(new Date());
+
+        // Automatically sync to Firestore if authenticated
+        saveResultToFirestore(result);
+
         return result;
+    }
+
+    private static void saveResultToFirestore(SpeakingEvaluationResult result) {
+        try {
+            FirebaseAuth auth = FirebaseAuth.getInstance();
+            FirebaseUser user = auth.getCurrentUser();
+            if (user != null) {
+                result.setUserId(user.getUid());
+                FirebaseFirestore.getInstance()
+                        .collection("users")
+                        .document(user.getUid())
+                        .collection("evaluations")
+                        .document(result.getId())
+                        .set(result);
+            }
+        } catch (Exception ignored) {}
     }
 
     private static String generateFeedbackNotes(int score) {
