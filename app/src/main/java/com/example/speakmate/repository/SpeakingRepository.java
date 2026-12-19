@@ -124,3 +124,5 @@ public class SpeakingRepository {
         return liveData;
     }
 }
+
+// Updated for SpeakMate modular release
