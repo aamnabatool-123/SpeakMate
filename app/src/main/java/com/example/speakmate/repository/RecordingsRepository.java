@@ -103,3 +103,5 @@ public class RecordingsRepository {
         } catch (JSONException ignored) {}
     }
 }
+
+// Updated for SpeakMate modular release
