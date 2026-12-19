@@ -182,3 +182,5 @@ public class TodayFragment extends Fragment {
         binding = null;
     }
 }
+
+// Updated for SpeakMate modular release
