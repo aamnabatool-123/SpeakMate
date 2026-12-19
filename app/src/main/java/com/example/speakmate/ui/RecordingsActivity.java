@@ -156,3 +156,5 @@ public class RecordingsActivity extends AppCompatActivity {
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
