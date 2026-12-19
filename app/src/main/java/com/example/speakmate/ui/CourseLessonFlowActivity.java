@@ -250,3 +250,5 @@ public class CourseLessonFlowActivity extends AppCompatActivity {
         }
     }
 }
+
+// Updated for SpeakMate modular release
