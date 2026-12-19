@@ -281,3 +281,5 @@ public class ProgressFragment extends Fragment {
         binding = null;
     }
 }
+
+// Updated for SpeakMate modular release
