@@ -266,3 +266,5 @@ public class SpeakFreelyActivity extends AppCompatActivity {
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
