@@ -281,3 +281,5 @@ public class SpeechAnalyzerActivity extends AppCompatActivity {
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
