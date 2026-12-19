@@ -75,3 +75,5 @@ public class DailyTaskAdapter extends RecyclerView.Adapter<DailyTaskAdapter.Task
         }
     }
 }
+
+// Updated for SpeakMate modular release
