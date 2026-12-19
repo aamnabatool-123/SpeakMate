@@ -44,3 +44,5 @@ public class DatasetItem {
     public String getErrorTag() { return errorTag; }
     public String getFeedbackSummary() { return feedbackSummary; }
 }
+
+// Updated for SpeakMate modular release
