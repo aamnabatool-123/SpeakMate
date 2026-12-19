@@ -71,3 +71,5 @@ public class LearnModuleAdapter extends RecyclerView.Adapter<LearnModuleAdapter.
         }
     }
 }
+
+// Updated for SpeakMate modular release
