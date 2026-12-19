@@ -72,3 +72,5 @@ public class StudySetAdapter extends RecyclerView.Adapter<StudySetAdapter.StudyS
         }
     }
 }
+
+// Updated for SpeakMate modular release
