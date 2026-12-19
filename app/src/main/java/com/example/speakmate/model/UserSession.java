@@ -166,3 +166,5 @@ public class UserSession {
     public int getLessonsCompleted() { return lessonsCompleted; }
     public void setLessonsCompleted(int lessonsCompleted) { this.lessonsCompleted = lessonsCompleted; }
 }
+
+// Updated for SpeakMate modular release
