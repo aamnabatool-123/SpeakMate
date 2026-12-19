@@ -130,3 +130,5 @@ public class AuthRepository {
         firebaseAuth.signOut();
     }
 }
+
+// Updated for SpeakMate modular release
