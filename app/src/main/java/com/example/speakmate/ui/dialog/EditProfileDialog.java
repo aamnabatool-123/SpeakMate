@@ -62,3 +62,5 @@ public class EditProfileDialog extends DialogFragment {
         return builder.create();
     }
 }
+
+// Integrated for SpeakMate release v1.0
