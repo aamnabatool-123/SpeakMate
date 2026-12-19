@@ -275,3 +275,5 @@ public class ProgressTracker {
         } catch (JSONException ignored) {}
     }
 }
+
+// Updated for SpeakMate modular release
