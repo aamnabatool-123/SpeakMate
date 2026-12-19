@@ -44,3 +44,5 @@ public class CourseUnitsActivity extends AppCompatActivity {
         binding.rvUnits.setAdapter(adapter);
     }
 }
+
+// Integrated for SpeakMate release v1.0
