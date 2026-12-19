@@ -321,3 +321,5 @@ public class TfliteSpeechEvaluator {
         return list;
     }
 }
+
+// Updated for SpeakMate modular release
