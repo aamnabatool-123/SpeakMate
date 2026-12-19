@@ -121,3 +121,5 @@ public class UserProfileRepository {
         editor.apply();
     }
 }
+
+// Updated for SpeakMate modular release
