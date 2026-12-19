@@ -72,3 +72,5 @@ public class AiChatAdapter extends RecyclerView.Adapter<AiChatAdapter.ChatViewHo
         }
     }
 }
+
+// Updated for SpeakMate modular release
