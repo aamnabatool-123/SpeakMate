@@ -72,3 +72,5 @@ public class CoachAdapter extends RecyclerView.Adapter<CoachAdapter.CoachViewHol
         }
     }
 }
+
+// Updated for SpeakMate modular release
