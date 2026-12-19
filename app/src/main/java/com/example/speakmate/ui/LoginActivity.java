@@ -336,3 +336,5 @@ public class LoginActivity extends AppCompatActivity {
         autoScrollHandler.removeCallbacks(autoScrollRunnable);
     }
 }
+
+// Integrated for SpeakMate release v1.0
