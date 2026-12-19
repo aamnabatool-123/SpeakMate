@@ -105,3 +105,5 @@ public class WelcomeCardAdapter extends RecyclerView.Adapter<WelcomeCardAdapter.
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
