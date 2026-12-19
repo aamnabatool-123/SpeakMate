@@ -173,3 +173,5 @@ public class ProfileEditActivity extends AppCompatActivity {
                 .show();
     }
 }
+
+// Integrated for SpeakMate release v1.0
