@@ -71,3 +71,5 @@ public class DailyTask {
         this.category = category;
     }
 }
+
+// Updated for SpeakMate modular release
