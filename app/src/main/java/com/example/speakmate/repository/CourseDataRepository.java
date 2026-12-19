@@ -522,3 +522,5 @@ public class CourseDataRepository {
         return CourseContentProvider.getLessonContent(lessonId, lessonTitle, "");
     }
 }
+
+// Updated for SpeakMate modular release
