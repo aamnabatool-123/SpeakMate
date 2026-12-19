@@ -138,3 +138,5 @@ public class StudySetsActivity extends AppCompatActivity {
         binding.rvSetsGrid.setAdapter(adapter);
     }
 }
+
+// Integrated for SpeakMate release v1.0
