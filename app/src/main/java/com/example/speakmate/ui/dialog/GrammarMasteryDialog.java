@@ -218,3 +218,5 @@ public class GrammarMasteryDialog extends BottomSheetDialog {
         return (int) (dp * getContext().getResources().getDisplayMetrics().density);
     }
 }
+
+// Integrated for SpeakMate release v1.0
