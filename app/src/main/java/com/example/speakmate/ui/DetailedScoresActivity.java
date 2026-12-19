@@ -22,3 +22,5 @@ public class DetailedScoresActivity extends AppCompatActivity {
         binding.btnBack.setOnClickListener(v -> finish());
     }
 }
+
+// Integrated for SpeakMate release v1.0
