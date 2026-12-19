@@ -113,3 +113,5 @@ public class TextToSpeechHelper implements TextToSpeech.OnInitListener {
         }
     }
 }
+
+// Updated for SpeakMate modular release
