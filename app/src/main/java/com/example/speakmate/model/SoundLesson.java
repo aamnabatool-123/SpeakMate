@@ -106,3 +106,5 @@ public class SoundLesson {
         this.questions = questions;
     }
 }
+
+// Updated for SpeakMate modular release
