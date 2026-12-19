@@ -316,3 +316,5 @@ public class SoundPracticeDialog extends BottomSheetDialog {
         showLessonsListView();
     }
 }
+
+// Integrated for SpeakMate release v1.0
