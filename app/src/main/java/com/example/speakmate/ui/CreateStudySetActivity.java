@@ -106,3 +106,5 @@ public class CreateStudySetActivity extends AppCompatActivity {
         finish();
     }
 }
+
+// Integrated for SpeakMate release v1.0
