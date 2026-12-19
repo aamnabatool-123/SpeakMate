@@ -91,3 +91,5 @@ public class SpeakingCoach {
         this.focusPrompt = focusPrompt;
     }
 }
+
+// Updated for SpeakMate modular release
