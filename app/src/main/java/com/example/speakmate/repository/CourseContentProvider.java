@@ -419,3 +419,5 @@ public class CourseContentProvider {
         return new LessonContent(cards, qList);
     }
 }
+
+// Updated for SpeakMate modular release
