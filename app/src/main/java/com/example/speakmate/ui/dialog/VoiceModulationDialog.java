@@ -126,3 +126,5 @@ public class VoiceModulationDialog extends BottomSheetDialog {
         }
     }
 }
+
+// Integrated for SpeakMate release v1.0
